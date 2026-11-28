@@ -24,9 +24,13 @@
 @media(min-width:1101px){
  .unified-public .hero.hero-full-title,.hero.hero-full-title{grid-template-rows:auto auto;row-gap:1.45rem}
  .hero.hero-full-title>.hero-text{display:contents}
- .hero.hero-full-title>.hero-text>h1{grid-column:1 / -1;grid-row:1;margin-bottom:0!important;max-width:none!important;text-wrap:balance}
+ .hero.hero-full-title>.hero-text>h1{grid-column:1 / -1;grid-row:1;margin-bottom:0!important;max-width:none!important;white-space:nowrap}
  .hero.hero-full-title>.hero-text>.hero-body{grid-column:1;grid-row:2;align-self:center}
  .hero.hero-full-title>.hero-panel{grid-column:2;grid-row:2;align-self:center}
+}
+/* Mobile et tablette : titre sur une ligne, taille adaptée à la largeur */
+@media(max-width:1100px){
+ .hero.hero-full-title h1.service-intro-title{white-space:nowrap;font-size:min(clamp(1.85rem,3.5vw,3.35rem), calc((100vw - 48px) / 19))!important}
 }
 </style>
 </head>
@@ -88,7 +92,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
     <section class="section hero hero-full-title" style="min-height:auto; padding:28px 0 3rem;align-items:center">
       <div class="hero-text">
 
-        <h1 class="service-intro-title">Des outils avancés pour des experts augmentés</h1>
+        <h1 class="service-intro-title">Outils avancés pour EXperts augmentés</h1>
         <div class="hero-body">
         <p class="service-definition">Des experts augmentés d’une boîte à outils métier pour accroître leur productivité au sein de votre organisation.</p>
         <p class="lead">EX+, c’est l’Expertise Augmentée. Nos EXperts interviennent équipés des modules métiers de nos boîtes à outils BRiDGE, qui automatisent les tâches répétitives et à fort risque d’erreur : révision documentaire, mise en cohérence des références croisées, comparaison de documents, intégration des DPR, contrôle qualité des données de survey et de toute autre donnée métier. Ces modules s’adaptent à votre contexte, quels que soient le format des données, les outils utilisés ou les sujets traités. Libérés de ces tâches chronophages, nos EXperts consacrent leur temps et leurs compétences aux tâches à forte valeur ajoutée.</p>

@@ -24,9 +24,13 @@
 @media(min-width:1101px){
  .unified-public .hero.hero-full-title,.hero.hero-full-title{grid-template-rows:auto auto;row-gap:1.45rem}
  .hero.hero-full-title>.hero-text{display:contents}
- .hero.hero-full-title>.hero-text>h1{grid-column:1 / -1;grid-row:1;margin-bottom:0!important;max-width:none!important;text-wrap:balance}
+ .hero.hero-full-title>.hero-text>h1{grid-column:1 / -1;grid-row:1;margin-bottom:0!important;max-width:none!important;white-space:nowrap}
  .hero.hero-full-title>.hero-text>.hero-body{grid-column:1;grid-row:2;align-self:center}
  .hero.hero-full-title>.hero-panel{grid-column:2;grid-row:2;align-self:center}
+}
+/* Mobile et tablette : titre sur une ligne, taille adaptée à la largeur */
+@media(max-width:1100px){
+ .hero.hero-full-title h1.service-intro-title{white-space:nowrap;font-size:min(clamp(1.85rem,3.5vw,3.35rem), calc((100vw - 48px) / 19))!important}
 }
 </style>
 </head>
@@ -88,7 +92,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
     <section class="section hero hero-full-title" style="min-height:auto; padding:28px 0 3rem;align-items:center">
       <div class="hero-text">
 
-        <h1 class="service-intro-title">Advanced tools for empowered experts</h1>
+        <h1 class="service-intro-title">Advanced tools for augmented EXperts</h1>
         <div class="hero-body">
         <p class="service-definition">Experts equipped with a professional toolkit to increase productivity within your organization.</p>
         <p class="lead">EX+ means Augmented Expertise. Our EXperts come equipped with the business modules of our BRiDGE toolkits, which automate repetitive, error-prone tasks: document review, cross-reference consistency, document comparison, DPR integration, quality control of survey data and any other business data. These modules adapt to your context, whatever the data format, the tools used or the subjects covered. Freed from these time-consuming tasks, our EXperts devote their time and skills to high-value work.</p>

@@ -32,6 +32,12 @@
 @media(max-width:1100px){
  .hero.hero-full-title h1.service-intro-title{white-space:nowrap;font-size:min(clamp(1.85rem,3.5vw,3.35rem), calc((100vw - 48px) / 19))!important}
 }
+
+/* Constellation d'experts : 16 profils en grille 4 colonnes */
+#profils .core-grid{grid-template-columns:repeat(4,1fr)}
+#profils .core-card{min-height:0}
+@media(max-width:1100px){#profils .core-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#profils .core-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -166,6 +172,71 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
             <span class="tag">Operations</span>
             <h3>Operations expert</h3>
             <p>PMT, DCC, operational HSE, client support and field coordination. Experience in offshore operations and major construction projects.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Client representation</span>
+            <h3>Offshore Client Representative</h3>
+            <p>Representing the operator on board: quality, safety, progress and contractual compliance (RSES, IMCA C02).</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Survey</span>
+            <h3>Survey Party Chief</h3>
+            <p>Leading survey teams on board: mobilisation, calibrations, acquisition, QC and deliverables.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Metrology</span>
+            <h3>Subsea Metrology Specialist</h3>
+            <p>LBL arrays, spool and jumper metrology, dimensional control and ROV-assisted installation support.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Geophysics</span>
+            <h3>Marine Geophysicist</h3>
+            <p>Route and site surveys: MBES, side scan sonar, sub-bottom profiler, magnetometry, high-resolution seismic and UXO.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Offshore wind</span>
+            <h3>Offshore Wind Specialist</h3>
+            <p>Monopiles, jackets, substations and inter-array cables, from development to commissioning, fixed and floating.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Installation</span>
+            <h3>Transport &amp; Installation Engineer</h3>
+            <p>Installation methods, heavy lift, sea-fastening, load-out and installation analysis for structures and subsea lines.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Cables</span>
+            <h3>Subsea Cable Specialist</h3>
+            <p>Laying, burial, repair and monitoring of power and fibre optic cables, cable routes and landfalls.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">ROV</span>
+            <h3>ROV &amp; Subsea Robotics Specialist</h3>
+            <p>ROV piloting and supervision, IMCA audits, subsea robots, diving and IRM interventions.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">HSE</span>
+            <h3>Offshore HSE Supervisor</h3>
+            <p>Permits to work, risk assessment, HAZID/HAZOP, emergency response and safety culture (NEBOSH, IOSH).</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Inspection</span>
+            <h3>Inspector &amp; Marine Warranty Surveyor</h3>
+            <p>Marine warranty, non-destructive testing, lifting equipment inspection, testing and certification.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Project management</span>
+            <h3>Project &amp; Package Manager</h3>
+            <p>Managing EPCI projects and packages: planning, budgets, contracts, interfaces and subcontractors.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Data</span>
+            <h3>Data Manager &amp; Visual Intelligence</h3>
+            <p>Project data management and quality, 3D capture, digital twin, dashboards and AI.</p>
+          </article>
+          <article class="core-card">
+            <span class="tag">Marine</span>
+            <h3>Marine Superintendent</h3>
+            <p>Technical management of vessels: new builds, conversions, dry dock, dynamic positioning.</p>
           </article>
         </div>
       </div>

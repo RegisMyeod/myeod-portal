@@ -29,22 +29,20 @@
     <section class="section compact logo-anim-section" aria-label="Visual Intelligence" style="padding:28px 0 1rem">
       <style>.logo-anim{position:relative;max-width:620px;margin:0 auto;color:#0a0a0a}
 .logo-anim svg{display:block;width:100%;height:auto;color:#0a0a0a}
-.logo-anim .la-low{animation:la-fadeout .9s ease-out both}
 .logo-anim .la-ring{animation:la-grow 2.1s .3s cubic-bezier(.55,0,.9,.5) both}
 .logo-anim .la-v{animation:la-flyv 1.2s 2.4s cubic-bezier(.65,0,.35,1) both}
 .logo-anim .la-i{animation:la-flyi 1.2s 2.4s cubic-bezier(.65,0,.35,1) both}
 .logo-anim .la-rest,.logo-anim .la-stp{opacity:0;animation:la-appear .66s ease-out both}
 .logo-anim .la-wm{opacity:0;animation:la-wmin 1.5s 6s ease-out both}
-@keyframes la-fadeout{to{opacity:0}}
 @keyframes la-grow{to{transform:scale(6)}}
 @keyframes la-flyv{from{transform:translate(88.3px,91.6px) scale(2.15)}to{transform:none}}
 @keyframes la-flyi{from{transform:translate(45.87px,91.6px) scale(2.15)}to{transform:none}}
 @keyframes la-appear{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
 @keyframes la-wmin{to{opacity:1}}
-.logo-anim .la-low,.logo-anim .la-ring,.logo-anim .la-wm,.logo-anim .la-v,.logo-anim .la-i,.logo-anim .la-rest,.logo-anim .la-stp{animation-play-state:paused}
-.logo-anim.is-playing .la-low,.logo-anim.is-playing .la-ring,.logo-anim.is-playing .la-wm,.logo-anim.is-playing .la-v,.logo-anim.is-playing .la-i,.logo-anim.is-playing .la-rest,.logo-anim.is-playing .la-stp{animation-play-state:running}
+.logo-anim .la-ring,.logo-anim .la-wm,.logo-anim .la-v,.logo-anim .la-i,.logo-anim .la-rest,.logo-anim .la-stp{animation-play-state:paused}
+.logo-anim.is-playing .la-ring,.logo-anim.is-playing .la-wm,.logo-anim.is-playing .la-v,.logo-anim.is-playing .la-i,.logo-anim.is-playing .la-rest,.logo-anim.is-playing .la-stp{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){
-.logo-anim .la-low,.logo-anim .la-ring{animation:none;opacity:0}
+.logo-anim .la-ring{animation:none;opacity:0}
 .logo-anim .la-v,.logo-anim .la-i{animation:none}
 .logo-anim .la-rest,.logo-anim .la-stp,.logo-anim .la-wm{animation:none;opacity:1;transform:none}
 }</style>
@@ -53,7 +51,6 @@
 <g font-family="MazzardH, 'Helvetica Neue', Arial, sans-serif" fill="currentColor">
 <g class="la-wm"><path transform="translate(55.80 189.00) scale(0.2862 0.2389)" d="M427 0H296L6 -700H172L362 -227L371 -252L551 -700H716ZM929 0H770V-700H929Z" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></g>
 <g transform="translate(190 130)"><circle class="la-ring" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
-<g class="la-low"><text x="138.18" y="174" text-anchor="start" font-size="11" font-weight="400" letter-spacing="0.4">Visual Intelligence</text></g>
 <g transform="translate(75.52 58)"><g class="la-v"><text x="0" y="0" font-size="26" font-weight="700">V</text></g></g>
 <g transform="translate(158.44 58)"><g class="la-i"><text x="0" y="0" font-size="26" font-weight="700">I</text></g></g>
 <text class="la-rest" x="94.32" y="58" font-size="26" font-weight="400" style="animation-delay:3.5s">isual</text>
@@ -65,7 +62,7 @@
 </g>
         </svg>
       </figure>
-      <noscript><style>.logo-anim .la-low,.logo-anim .la-ring,.logo-anim .la-wm,.logo-anim .la-v,.logo-anim .la-i,.logo-anim .la-rest,.logo-anim .la-stp{animation-play-state:running}</style></noscript>
+      <noscript><style>.logo-anim .la-ring,.logo-anim .la-wm,.logo-anim .la-v,.logo-anim .la-i,.logo-anim .la-rest,.logo-anim .la-stp{animation-play-state:running}</style></noscript>
       <script>(function(){var f=document.querySelector('.logo-anim');if(!f)return;
 function go(){f.classList.add('is-playing')}
 if(!('IntersectionObserver' in window)){go();return}

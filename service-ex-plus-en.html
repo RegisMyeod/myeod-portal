@@ -42,6 +42,8 @@
 .hero-panel .acronym-line.explus-scope{white-space:nowrap;font-size:clamp(.95rem,1.35vw,1.25rem)}
 @media(max-width:480px){.hero-panel .acronym-line.explus-scope{white-space:normal}}
 .hero-panel .fact-value{text-align:right}
+/* Appel à l’action : deux lignes, coupure après EX+ */
+.cta h2.cta-two-lines{max-width:none}
 </style>
 </head>
 <body>
@@ -246,7 +248,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
     </section>
 
     <section class="cta">
-      <h2>Strengthen your teams with EX+ augmented with MyEOD tools.</h2>
+      <h2 class="cta-two-lines">Strengthen your teams with EX+<br>augmented with MyEOD tools.</h2>
       <button class="btn" onclick="document.getElementById('contact-modal').style.display='flex'" style="cursor:pointer;">Discuss your needs</button>
     </section>
   </main>

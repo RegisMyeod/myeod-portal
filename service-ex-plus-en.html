@@ -38,6 +38,10 @@
 #profils .core-card{min-height:0}
 @media(max-width:1100px){#profils .core-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){#profils .core-grid{grid-template-columns:1fr}}
+/* Cadre EX+ : périmètre sur une ligne si possible, valeur Profils sur plusieurs lignes */
+.hero-panel .acronym-line.explus-scope{white-space:nowrap;font-size:clamp(.95rem,1.35vw,1.25rem)}
+@media(max-width:480px){.hero-panel .acronym-line.explus-scope{white-space:normal}}
+.hero-panel .fact-value{text-align:right}
 </style>
 </head>
 <body>
@@ -106,13 +110,13 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
       </div>
       <aside aria-label="EX+ definition" class="hero-panel">
         <div class="acronym">
-          <div class="acronym-line">Survey · GIS · DCC<br/>HSE · Operations</div>
+          <div class="acronym-line explus-scope">PMT · Survey · GIS · DCC · HSE · Operations</div>
         </div>
         <p>Experts ready to deploy, with access to the BRiDGE Data Lake and MyEOD tools for a controlled operational ramp-up.</p>
         <div class="hero-facts">
           <div class="fact"><span class="fact-label">Duration</span><span class="fact-value">A few days to months</span></div>
           <div class="fact"><span class="fact-label">Mobilization</span><span class="fact-value">< 48h</span></div>
-          <div class="fact"><span class="fact-label">Profiles</span><span class="fact-value">5+ areas of expertise</span></div>
+          <div class="fact"><span class="fact-label">Profiles</span><span class="fact-value">4 founders, each with 25+ years of experience + a network of qualified experts</span></div>
           <div class="fact"><span class="fact-label">Integration</span><span class="fact-value">BRiDGE + client tools</span></div>
         </div>
       </aside>

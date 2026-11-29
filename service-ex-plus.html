@@ -44,6 +44,11 @@
 .hero-panel .fact-value{text-align:right}
 /* Appel à l’action : deux lignes, coupure après EX+ */
 .cta h2.cta-two-lines{max-width:none}
+/* Constellation : 4 fiches aléatoires + bouton de tirage */
+#profils .core-card.is-hidden{display:none!important}
+.explus-more-wrap{margin-top:2.4rem;text-align:center}
+.explus-more{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:.72rem 1.05rem;border:1px solid #fff;background:#fff;color:#0a0a0a;font-family:inherit;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:all .18s ease}
+.explus-more:hover{background:transparent;color:#fff}
 </style>
 </head>
 <body>
@@ -162,7 +167,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
       <div class="section">
         <div class="kicker">Profils disponibles</div>
         <h2>Une constellation d'experts pour tous les périmètres.</h2>
-        <div class="core-grid">
+        <div class="core-grid" id="explus-profiles-grid">
           <article class="core-card">
             <span class="tag">Survey</span>
             <h3>Expert Survey</h3>
@@ -244,6 +249,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
             <p>Gestion technique des navires : constructions neuves, conversions, cale sèche, positionnement dynamique.</p>
           </article>
         </div>
+        <div class="explus-more-wrap" id="explus-more-wrap" hidden><button type="button" class="explus-more" id="explus-more">Voir plus d’EXperts</button></div><script>(function(){var g=document.getElementById("explus-profiles-grid"),w=document.getElementById("explus-more-wrap"),b=document.getElementById("explus-more");if(!g||!b)return;var all=[].slice.call(g.querySelectorAll(".core-card")),K=4,order=[],pos=0,cur=[];function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}function draw(){if(pos+K>order.length){var rest=order.slice(pos);var pool=all.filter(function(c){return rest.indexOf(c)<0&&cur.indexOf(c)<0});order=rest.concat(shuf(pool));pos=0;if(order.length<K){order=order.concat(shuf(cur))}}cur=order.slice(pos,pos+K);pos+=K;all.forEach(function(c){c.classList.toggle("is-hidden",cur.indexOf(c)<0)});cur.forEach(function(c){g.appendChild(c)})}order=shuf(all);draw();w.hidden=all.length<=K;b.addEventListener("click",draw)})();</script>
       </div>
     </section>
 

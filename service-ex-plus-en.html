@@ -33,24 +33,28 @@
  .hero.hero-full-title h1.service-intro-title{white-space:nowrap;font-size:min(clamp(1.85rem,3.5vw,3.35rem), calc((100vw - 48px) / 19))!important}
 }
 
-/* Constellation d'experts : 16 profils en grille 4 colonnes */
-#profils .core-grid{grid-template-columns:repeat(4,1fr)}
-#profils .core-card{min-height:0}
-@media(max-width:1100px){#profils .core-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){#profils .core-grid{grid-template-columns:1fr}}
 /* Cadre EX+ : périmètre sur une ligne si possible, valeur Profils sur plusieurs lignes */
 .hero-panel .acronym-line.explus-scope{white-space:nowrap;font-size:clamp(.95rem,1.35vw,1.25rem)}
 @media(max-width:480px){.hero-panel .acronym-line.explus-scope{white-space:normal}}
 .hero-panel .fact-value{text-align:right}
 /* Appel à l’action : deux lignes, coupure après EX+ */
 .cta h2.cta-two-lines{max-width:none}
-/* Constellation : 4 fiches aléatoires + bouton de tirage */
-#profils h2{max-width:none!important}
-@media(max-width:640px){#profils h2{white-space:nowrap;font-size:min(29.6px, calc((100vw - 28px) / 13))!important}}
-#profils .core-card.is-hidden{display:none!important}
-.explus-more-wrap{margin-top:2.4rem;text-align:center}
-.explus-more{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:.72rem 1.05rem;border:1px solid #fff;background:#fff;color:#0a0a0a;font-family:inherit;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:all .18s ease}
-.explus-more:hover{background:transparent;color:#fff}
+/* Section duo EX+ (proposition Alizé) : 6 cartes profil + modules BRiDGE + gain client */
+#profils h2{max-width:none!important;margin-bottom:1rem}
+#profils .duo-intro{max-width:none;font-size:1.05rem;line-height:1.7;margin:0 0 2.2rem}
+#profils .core-grid{grid-template-columns:repeat(3,1fr)}
+#profils .core-card{min-height:0;display:flex;flex-direction:column;gap:.7rem}
+#profils .core-card .tag{align-self:flex-start;margin-bottom:.3rem}
+#profils .core-card h3{margin:0}
+#profils .core-card p{margin:0;line-height:1.65}
+#profils .core-card p strong{color:#fff;font-weight:700}
+#profils .duo-mods a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+#profils .duo-mods a:hover{text-decoration-color:#fff}
+#profils .duo-links{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.6rem 2.5rem}
+#profils .duo-links p{margin:0;color:rgba(255,255,255,.72)}
+#profils .duo-links a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){#profils .core-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#profils .core-grid{grid-template-columns:1fr}}
 </style>
 <!-- MyEOD Open Graph -->
 <meta property="og:type" content="website">
@@ -276,96 +280,16 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
 
     <section class="core-band" id="profils">
       <div class="section">
-        <h2>EXperts with multiple skills,</h2>
-        <div class="core-grid" id="explus-profiles-grid">
-          <article class="core-card">
-            <span class="tag">Survey</span>
-            <h3>Survey expert</h3>
-            <p>Positioning, LBL/USBL, calibrations, field QC, SIMOPS and monitoring. Offshore expertise in deep and shallow water.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">GIS</span>
-            <h3>GIS specialist</h3>
-            <p>Precise mapping, spatial analysis, photogrammetry and geospatial database management. Pix4D, Metashape, QGIS.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Operations</span>
-            <h3>Operations expert</h3>
-            <p>PMT, DCC, operational HSE, client support and field coordination. Experience in offshore operations and major construction projects.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Client representation</span>
-            <h3>Offshore Client Representative</h3>
-            <p>Representing the operator on board: quality, safety, progress and contractual compliance (RSES, IMCA C02).</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Survey</span>
-            <h3>Survey Party Chief</h3>
-            <p>Leading survey teams on board: mobilisation, calibrations, acquisition, QC and deliverables.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Metrology</span>
-            <h3>Subsea Metrology Specialist</h3>
-            <p>LBL arrays, spool and jumper metrology, dimensional control and ROV-assisted installation support.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Geophysics</span>
-            <h3>Marine Geophysicist</h3>
-            <p>Route and site surveys: MBES, side scan sonar, sub-bottom profiler, magnetometry, high-resolution seismic and UXO.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Offshore wind</span>
-            <h3>Offshore Wind Specialist</h3>
-            <p>Monopiles, jackets, substations and inter-array cables, from development to commissioning, fixed and floating.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Installation</span>
-            <h3>Transport &amp; Installation Engineer</h3>
-            <p>Installation methods, heavy lift, sea-fastening, load-out and installation analysis for structures and subsea lines.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Cables</span>
-            <h3>Subsea Cable Specialist</h3>
-            <p>Laying, burial, repair and monitoring of power and fibre optic cables, cable routes and landfalls.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">ROV</span>
-            <h3>ROV &amp; Subsea Robotics Specialist</h3>
-            <p>ROV piloting and supervision, IMCA audits, subsea robots, diving and IRM interventions.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">HSE</span>
-            <h3>Offshore HSE Supervisor</h3>
-            <p>Permits to work, risk assessment, HAZID/HAZOP, emergency response and safety culture (NEBOSH, IOSH).</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Inspection</span>
-            <h3>Inspector &amp; Marine Warranty Surveyor</h3>
-            <p>Marine warranty, non-destructive testing, lifting equipment inspection, testing and certification.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Project management</span>
-            <h3>Project &amp; Package Manager</h3>
-            <p>Managing EPCI projects and packages: planning, budgets, contracts, interfaces and subcontractors.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Data</span>
-            <h3>Data Manager &amp; Visual Intelligence</h3>
-            <p>Project data management and quality, 3D capture, digital twin, dashboards and AI.</p>
-          </article>
-          <article class="core-card">
-            <span class="tag">Marine</span>
-            <h3>Marine Superintendent</h3>
-            <p>Technical management of vessels: new builds, conversions, dry dock, dynamic positioning.</p>
-          </article>
-        </div>
-        <div class="explus-more-wrap" id="explus-more-wrap" hidden><button type="button" class="explus-more" id="explus-more">See more EXperts</button></div><script>(function(){var g=document.getElementById("explus-profiles-grid"),w=document.getElementById("explus-more-wrap"),b=document.getElementById("explus-more");if(!g||!b)return;var all=[].slice.call(g.querySelectorAll(".core-card")),K=4,order=[],pos=0,cur=[];function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}function draw(){if(pos+K>order.length){var rest=order.slice(pos);var pool=all.filter(function(c){return rest.indexOf(c)<0&&cur.indexOf(c)<0});order=rest.concat(shuf(pool));pos=0;if(order.length<K){order=order.concat(shuf(cur))}}cur=order.slice(pos,pos+K);pos+=K;all.forEach(function(c){c.classList.toggle("is-hidden",cur.indexOf(c)<0)});cur.forEach(function(c){g.appendChild(c)})}order=shuf(all);draw();w.hidden=all.length<=K;b.addEventListener("click",draw)})();</script>
+        <h2>Expertise takes on another dimension.</h2>
+        <p class="duo-intro">Our EX+ combine professional know-how with technological power. Every assignment gets its own combination of skills and BRiDGE modules.</p>
+        <div class="core-grid"><article class="core-card duo-card"><span class="tag">Client representation</span><h3>Offshore Client Representative</h3><p class="duo-role"><strong>The expert:</strong> represents the operator on board and follows quality, safety and progress of the work.</p><p class="duo-mods"><strong>Modules:</strong> <a href="service-bridge-en.html#cas-usages">Creation</a> · <a href="service-bridge-en.html#cas-usages">Cross-document consistency</a> · <a href="service-bridge-en.html#cas-usages">Querying the memory</a></p><p class="duo-gain"><strong>For you:</strong> the daily report is produced in the client’s format from subcontractor reports. Every morning, the expert has a summary of priorities for each vessel, and report registers are checked continuously. Time goes into following operations, not re-keying data.</p></article><article class="core-card duo-card"><span class="tag">Survey</span><h3>Survey Expert &amp; Party Chief</h3><p class="duo-role"><strong>The expert:</strong> runs positioning, calibrations and acquisition.</p><p class="duo-mods"><strong>Modules:</strong> <a href="service-bridge-en.html#positionnement">Survey Modules</a> · <a href="service-bridge-en.html#cas-usages">QA &amp; QC</a> · <a href="service-bridge-en.html#cas-usages">Review</a></p><p class="duo-gain"><strong>For you:</strong> data is qualified as soon as it is captured and checked against the project’s QC thresholds. Equipment performance reports are reviewed before mobilisation and every procedure revision is followed through to closure. Discrepancies are caught early and every check remains traceable.</p></article><article class="core-card duo-card"><span class="tag">Geophysics</span><h3>Marine Geophysicist</h3><p class="duo-role"><strong>The expert:</strong> conducts and interprets route and site surveys.</p><p class="duo-mods"><strong>Modules:</strong> <a href="service-bridge-en.html#cas-usages">QA &amp; QC</a> · <a href="service-bridge-en.html#cas-usages">Building the project memory</a></p><p class="duo-gain"><strong>For you:</strong> seabed models from successive campaigns are compared structure by structure. Deviations beyond threshold and seabed changes are highlighted, and each campaign enriches the site history.</p></article><article class="core-card duo-card"><span class="tag">Project management</span><h3>Project &amp; Package Manager</h3><p class="duo-role"><strong>The expert:</strong> manages the package, interfaces and subcontractors.</p><p class="duo-mods"><strong>Modules:</strong> <a href="service-bridge-en.html#cas-usages">Review</a> · <a href="service-bridge-en.html#cas-usages">Cross-document consistency</a> · <a href="service-bridge-en.html#cas-usages">Methods &amp; lessons learned</a></p><p class="duo-gain"><strong>For you:</strong> subcontractor procedures are reviewed with a register of comments ranked by criticality and a reasoned approval recommendation. A change is carried over wherever it needs to be. Methods are compared with recent references to support answers to the client.</p></article><article class="core-card duo-card"><span class="tag">Data</span><h3>Data Manager</h3><p class="duo-role"><strong>The expert:</strong> ensures the quality, organisation and availability of project data.</p><p class="duo-mods"><strong>Modules:</strong> <a href="service-bridge-en.html#positionnement">Data Lake</a> · <a href="service-bridge-en.html#positionnement">Data Management</a> · <a href="service-bridge-en.html#cas-usages">Building the project memory</a></p><p class="duo-gain"><strong>For you:</strong> every document is named, filed and versioned as soon as it is created, and the project dashboard is updated daily. The project keeps the memory of its history, from the first data through to decommissioning.</p></article><article class="core-card duo-card"><span class="tag">HSE</span><h3>Offshore HSE Supervisor</h3><p class="duo-role"><strong>The expert:</strong> manages permits to work, risk assessments and safety culture in the field.</p><p class="duo-mods"><strong>Modules:</strong> <a href="service-bridge-en.html#cas-usages">Review</a> · <a href="service-bridge-en.html#cas-usages">Knowledge base</a></p><p class="duo-gain"><strong>For you:</strong> procedures and risk assessments are reviewed and followed revision after revision. Lessons from each assignment feed a reusable base for future projects and team training.</p></article></div>
+        <div class="duo-links"><p>Looking for another profile? <a href="service-experts-en.html">See all our EXperts →</a></p><p>Want to go further on the tools? <a href="service-bridge-en.html">Discover the BRiDGE modules →</a></p></div>
       </div>
     </section>
 
     <section class="cta">
       <h2 class="cta-two-lines">Strengthen your teams with EX+<br>augmented with MyEOD tools.</h2>
-      <button class="btn" onclick="document.getElementById('contact-modal').style.display='flex'" style="cursor:pointer;">Discuss your needs</button>
+      <button class="btn" onclick="document.getElementById('contact-modal').style.display='flex'" style="cursor:pointer;">Request an EX+ proposal</button>
     </section>
   </main>
 

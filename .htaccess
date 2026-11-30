@@ -33,17 +33,13 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.myexpertondemand\.com [NC]
 RewriteRule ^ https://myexpertondemand.com%{REQUEST_URI} [R=301,L]
 
-# --- Détection langue navigateur sur la racine (sans paramètre ?lang=) ---
-# Si l'utilisateur arrive sur / sans ?lang=, on redirige selon Accept-Language
-RewriteCond %{REQUEST_URI} ^/?$
-RewriteCond %{QUERY_STRING} !lang=
-RewriteCond %{HTTP:Accept-Language} ^fr [NC]
-RewriteRule ^$ /?lang=fr [R=302,L]
-
-RewriteCond %{REQUEST_URI} ^/?$
-RewriteCond %{QUERY_STRING} !lang=
-RewriteCond %{HTTP:Accept-Language} !^fr [NC]
-RewriteRule ^$ /?lang=en [R=302,L]
+# --- Langue de l'accueil (SEO 30/11/2026) ---
+# La racine sert index.html directement (plus de redirection 302 selon Accept-Language).
+# Les anciennes URL ?lang= de l'accueil sont redirigées en 301 vers la version canonique.
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(index\.html)?$ /index-en.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=fr(&|$) [NC]
+RewriteRule ^(index\.html)?$ /? [R=301,L]
 
 # --- Compression Gzip ---
 <IfModule mod_deflate.c>
@@ -71,7 +67,7 @@ RewriteRule ^$ /?lang=en [R=302,L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 # --- Pages d'erreur personnalisées (optionnel) ---
-# ErrorDocument 404 /404.html
+ErrorDocument 404 /404.html
 # === MyEOD : i18n.js toujours à jour (au lieu du cache 30 jours) ===
 <IfModule mod_headers.c>
   <FilesMatch "i18n\.js$">

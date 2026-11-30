@@ -133,6 +133,22 @@ html{scroll-padding-top:130px}
  .site-footer-col:nth-child(5){grid-column:2;grid-row:3}
  .site-footer-brand{grid-row:4}
 }
+/* Mobile : sélecteur de langue visible seulement dans le menu ouvert (fiche Alizé V2, n° 4) */
+@media(max-width:1199px){
+ .site-header:not(.is-menu-open) .site-language{display:none}
+ .site-header:not(.site-header-agency):not(.is-menu-open) .site-burger{margin-left:auto}
+ .site-header.is-menu-open .site-language button[aria-pressed=true]{font-weight:700;opacity:1}
+ .site-header.is-menu-open .site-language button[aria-pressed=false]{opacity:.5}
+ .site-header.is-menu-open .site-language>span{opacity:.5}
+}
+/* Mobile : tailles de titres communes, référence page BRiDGE (fiche Alizé V2, n° 3) */
+:root{--m-kicker-size:.66rem;--m-kicker-lh:1.65;--m-kicker-ls:.22em;--m-h1-size:1.85rem;--m-h1-lh:1.02;--m-h2-size:1.85rem;--m-h2-lh:1.02;--m-h3-size:1rem;--m-h3-lh:1.25;--m-h3-ls:.02em}
+@media(max-width:767px){
+ main .kicker{font-size:var(--m-kicker-size)!important;line-height:var(--m-kicker-lh)!important;letter-spacing:var(--m-kicker-ls)!important}
+ main h1:not(.page-kicker),.agency-page h1.agency-hero-title{font-size:var(--m-h1-size)!important;line-height:var(--m-h1-lh)!important;letter-spacing:normal!important}
+ main h2{font-size:var(--m-h2-size)!important;line-height:var(--m-h2-lh)!important;letter-spacing:normal!important}
+ main h3:not(.usecase-family){font-size:var(--m-h3-size)!important;line-height:var(--m-h3-lh)!important;letter-spacing:var(--m-h3-ls)!important}
+}
 @media(prefers-reduced-motion:reduce){.site-header *,.site-header-bar,.site-nav-link::after{transition:none!important}html{scroll-behavior:auto!important}}
 
 /* Charte 2026-11-26 (corrections Alizé) */

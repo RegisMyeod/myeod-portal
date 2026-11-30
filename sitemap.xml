@@ -129,5 +129,15 @@
   <url>
     <loc>https://myexpertondemand.com/my-agency/</loc>
     <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://myexpertondemand.com/my-agency/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myexpertondemand.com/my-agency/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myexpertondemand.com/my-agency/"/>
+  </url>
+  <url>
+    <loc>https://myexpertondemand.com/my-agency/?lang=en</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://myexpertondemand.com/my-agency/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myexpertondemand.com/my-agency/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myexpertondemand.com/my-agency/"/>
   </url>
 </urlset>

@@ -161,3 +161,6 @@ html[lang="en"] .fr-foreign{font-style:normal}
 
 /* 01/12 : menu à 7 liens (Qui sommes-nous) — compactage entre 1200 et 1439 px pour tenir sur une ligne */
 @media(min-width:1200px) and (max-width:1439px){.site-header:not(.site-header-agency) .site-nav{gap:12px}.site-header:not(.site-header-agency) .site-nav-link,.site-header:not(.site-header-agency) .site-space-trigger{font-size:14px}.site-header:not(.site-header-agency) .site-space-trigger{padding:0 12px}}
+/* 01/12 : pied de page, colonne Offres sur deux colonnes et trois lignes (écrans ≥ 1200 px) */
+@media(min-width:1200px){.site-footer-top>.site-footer-col:nth-child(2) ul{grid-template-columns:repeat(2,auto);grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:36px}.site-footer-top>.site-footer-col a{white-space:nowrap}}
+@media(min-width:1200px) and (max-width:1439px){.site-footer-top{gap:24px}.site-footer-top>.site-footer-col:nth-child(2) ul{column-gap:24px}}

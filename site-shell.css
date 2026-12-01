@@ -158,3 +158,6 @@ html{scroll-padding-top:130px}
 html[lang="en"] .fr-foreign{font-style:normal}
 /* 11 : pas de soulignement du titre des cartes « Nos services » au survol */
 .home-offer h3,.home-offer:hover h3,.home-offer:focus-visible h3,.home-offer h3:hover{text-decoration:none!important}
+
+/* 01/12 : menu à 7 liens (Qui sommes-nous) — compactage entre 1200 et 1439 px pour tenir sur une ligne */
+@media(min-width:1200px) and (max-width:1439px){.site-header:not(.site-header-agency) .site-nav{gap:12px}.site-header:not(.site-header-agency) .site-nav-link,.site-header:not(.site-header-agency) .site-space-trigger{font-size:14px}.site-header:not(.site-header-agency) .site-space-trigger{padding:0 12px}}

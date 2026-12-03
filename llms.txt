@@ -1,0 +1,26 @@
+# MyEOD — My Expert On Demand
+
+> MyEOD is a French brand (Frontignan, France) of onshore and offshore specialists: survey experts, client representatives and operations experts, professional tools for project documentation (BRiDGE), Visual Intelligence and communication (My agency). Services can be used standalone, combined or under the client's own brand (White Brand). MyEOD was founded by four professionals with over 100 years of combined experience and work in more than 80 countries. MyEOD is represented by the company Ingénieurs Créatifs (https://ingenieurscreatifs.com/). The site is bilingual: English pages end in "-en.html", French pages have no suffix.
+
+Contact: contact@myexpertondemand.com — https://myexpertondemand.com/contact-en.html
+
+## Services
+
+- [EXperts](https://myexpertondemand.com/service-experts-en.html): survey, GIS, client representatives, HSE, offshore wind and ROV experts, on board, on site or remotely, from FEED to decommissioning.
+- [EX+](https://myexpertondemand.com/service-ex-plus-en.html): experts augmented with BRiDGE modules to automate document review, cross-references, DPR integration and survey QC.
+- [BRiDGE](https://myexpertondemand.com/service-bridge-en.html): professional tools for offshore project documentation — creation, review, cross-document consistency, QA/QC and project memory, with real project examples.
+- [Visual Intelligence](https://myexpertondemand.com/service-visual-intelligence-en.html): photos, videos, 360°, lidar, drones and AI for industrial, offshore and construction projects.
+- [My agency](https://myexpertondemand.com/service-agence-communication-en.html): communication agency for onshore and offshore energy and construction — art direction, photo, video and 3D by people from the field. Portfolio: https://myexpertondemand.com/my-agency/?lang=en
+- [White Brand](https://myexpertondemand.com/service-marque-blanche-en.html): MyEOD experts and tools deployed under the client's brand (operators, EPCIs, contractors, survey companies).
+
+## Company
+
+- [About us — the founders](https://myexpertondemand.com/qui-sommes-nous-en.html): four founders, their backgrounds and roles.
+- [Home](https://myexpertondemand.com/index-en.html)
+- [Legal notice](https://myexpertondemand.com/legal-en.html)
+
+## French versions
+
+- [Accueil](https://myexpertondemand.com/index.html)
+- [EXperts](https://myexpertondemand.com/service-experts.html), [EX+](https://myexpertondemand.com/service-ex-plus.html), [BRiDGE](https://myexpertondemand.com/service-bridge.html), [Visual Intelligence](https://myexpertondemand.com/service-visual-intelligence.html), [My agency](https://myexpertondemand.com/service-agence-communication.html), [Marque blanche](https://myexpertondemand.com/service-marque-blanche.html)
+- [Qui sommes-nous](https://myexpertondemand.com/qui-sommes-nous.html), [Contact](https://myexpertondemand.com/contact.html)

@@ -10,6 +10,11 @@ RewriteRule ^(?:.*/)?(?:activation|sql)(?:/.*)?$ - [F,L,NC]
 # V119 : page Services remplacée par la landing
 RewriteRule ^services\.html$ /index.html [R=301,L]
 RewriteRule ^services-en\.html$ /index-en.html [R=301,L]
+# Anciennes URL signalées en 404 par Search Console (03/12/2026)
+RewriteRule ^client-access\.html$ /acces-client-en.html [R=301,L]
+RewriteRule ^collaborator-access\.html$ /acces-collaborateurs-en.html [R=301,L]
+RewriteRule ^cookies\.html$ /legal.html#cookies [R=301,L,NE]
+RewriteRule ^reclamation-mediation\.html$ /legal.html#reclamation-mediation [R=301,L,NE]
 # Offre MyEOD V101 : anciennes URL
 RewriteRule ^service-staffing-augmente\.html$ /service-ex-plus.html [R=301,L]
 RewriteRule ^service-staffing-augmente-en\.html$ /service-ex-plus-en.html [R=301,L]

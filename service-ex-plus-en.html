@@ -209,48 +209,38 @@ section.cta .btn{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
   <main>
     <!-- === ANIMATION LOGO EX+ === -->
     <section class="section compact logo-anim-section" aria-label="EX+" style="padding:28px 0 1rem">
-      <style>.logo-anim{position:relative;max-width:620px;margin:0 auto;color:#0a0a0a}
+      <style>.logo-anim{position:relative;max-width:1000px;margin:0 auto;color:#0a0a0a}
 .logo-anim svg{display:block;width:100%;height:auto;color:#0a0a0a}
-.logo-anim .la-low,.logo-anim .la-top,.logo-anim .la-lab,.logo-anim .la-cp{opacity:0}
-.logo-anim .la-low{opacity:1;animation:la-fadeout .9s ease-out both}
-.logo-anim .la-ring{animation:la-grow 2.1s .3s cubic-bezier(.55,0,.9,.5) both}
-.logo-anim .la-rot{animation:la-flip 1.2s 2.4s cubic-bezier(.65,0,.35,1) both}
-.logo-anim .la-cp{animation:la-split .7s ease-out both}
-.logo-anim .la-lab{animation:la-appear .66s ease-out both}
-.logo-anim .la-top{animation:la-appear .9s 5.1s ease-out both}
+.logo-anim .la-hub{animation:la-move 1.5s 0.4s cubic-bezier(.65,0,.35,1) both}
+.logo-anim .la-md,.logo-anim .la-op{opacity:0;animation:la-pop 0.6s ease-out both}
 .logo-anim .la-wm{opacity:0;animation:la-wmin 1.5s 6s ease-out both}
-@keyframes la-fadeout{to{opacity:0}}
-@keyframes la-grow{to{transform:scale(6)}}
-@keyframes la-flip{to{transform:translate(-91.33px,-48px) rotate(-90deg) scale(0.55)}}
-@keyframes la-split{from{opacity:0;transform:translateY(var(--dy))}to{opacity:1;transform:none}}
-@keyframes la-appear{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes la-move{from{transform:translate(360px,0) scale(1.3333)}to{transform:none}}
+@keyframes la-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes la-wmin{to{opacity:1}}
-.logo-anim .la-low,.logo-anim .la-ring,.logo-anim .la-rot,.logo-anim .la-cp,.logo-anim .la-lab,.logo-anim .la-top,.logo-anim .la-wm{animation-play-state:paused}
-.logo-anim.is-playing .la-low,.logo-anim.is-playing .la-ring,.logo-anim.is-playing .la-rot,.logo-anim.is-playing .la-cp,.logo-anim.is-playing .la-lab,.logo-anim.is-playing .la-top,.logo-anim.is-playing .la-wm{animation-play-state:running}
+.logo-anim .la-wm,.logo-anim .la-hub,.logo-anim .la-md,.logo-anim .la-op{animation-play-state:paused}
+.logo-anim.is-playing .la-wm,.logo-anim.is-playing .la-hub,.logo-anim.is-playing .la-md,.logo-anim.is-playing .la-op{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){
-.logo-anim .la-low,.logo-anim .la-ring{animation:none;opacity:0}
-.logo-anim .la-rot{animation:none;transform:translate(-91.33px,-48px) rotate(-90deg) scale(0.55)}
-.logo-anim .la-cp,.logo-anim .la-lab,.logo-anim .la-top,.logo-anim .la-wm{animation:none;opacity:1;transform:none}
+.logo-anim .la-hub{animation:none}.logo-anim .la-md,.logo-anim .la-op,.logo-anim .la-wm{animation:none;opacity:1;transform:none}
 }</style>
-      <figure class="logo-anim" role="img" aria-label="EX+: the four stages, Scoping, Mobilization, Production, Knowledge transfer." style="margin:0 auto">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 380 220" aria-hidden="true" focusable="false">
+      <figure class="logo-anim" role="img" aria-label="EX+ is the sum of EXperts, BRiDGE, Visual Intelligence and My agency: EX+ = EXperts + BRiDGE + VI + My agency." style="margin:0 auto">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" aria-hidden="true" focusable="false">
 <g font-family="MazzardH, 'Helvetica Neue', Arial, sans-serif" fill="currentColor">
-<g class="la-wm"><path transform="translate(115.0 57.0) scale(1.5)" d="M36 0H64V36H100V64H64V100H36V64H0V36H36Z" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></g>
-<g transform="translate(190 130)"><circle class="la-ring" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
-<g class="la-low"><text x="141.23" y="141.9" text-anchor="start" font-size="34" font-weight="700" letter-spacing="0">EX</text></g>
-<g transform="translate(215.42 130)"><g class="la-rot"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><line x1="-19" y1="0" x2="19" y2="0"/><line x1="0" y1="-19" x2="0" y2="19"/></g></g></g>
-<g transform="translate(124.09 114)"><g class="la-cp" style="--dy:-32px;animation-delay:3.6s"><g transform="scale(0.55)"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><line x1="-19" y1="0" x2="19" y2="0"/><line x1="0" y1="-19" x2="0" y2="19"/></g></g></g></g>
-<g transform="translate(124.09 146)"><g class="la-cp" style="--dy:-64px;animation-delay:3.8s"><g transform="scale(0.55)"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><line x1="-19" y1="0" x2="19" y2="0"/><line x1="0" y1="-19" x2="0" y2="19"/></g></g></g></g>
-<g transform="translate(124.09 178)"><g class="la-cp" style="--dy:-96px;animation-delay:4.0s"><g transform="scale(0.55)"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><line x1="-19" y1="0" x2="19" y2="0"/><line x1="0" y1="-19" x2="0" y2="19"/></g></g></g></g>
-<text class="la-lab" x="148.05" y="82" dominant-baseline="central" font-size="11" font-weight="400" letter-spacing="1" style="animation-delay:3.9s">Scoping</text>
-<text class="la-lab" x="148.05" y="114" dominant-baseline="central" font-size="11" font-weight="400" letter-spacing="1" style="animation-delay:4.2s">Mobilization</text>
-<text class="la-lab" x="148.05" y="146" dominant-baseline="central" font-size="11" font-weight="400" letter-spacing="1" style="animation-delay:4.5s">Production</text>
-<text class="la-lab" x="148.05" y="178" dominant-baseline="central" font-size="11" font-weight="400" letter-spacing="1" style="animation-delay:4.8s">Knowledge transfer</text>
-<g class="la-top"><text x="156.84" y="50" text-anchor="start" font-size="28.6" font-weight="700" letter-spacing="0">EX</text><g transform="translate(211.02 39.99)"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><line x1="-8.6" y1="0" x2="8.6" y2="0"/><line x1="0" y1="-8.6" x2="0" y2="8.6"/></g></g></g>
+<g>
+<g class="la-wm"><g transform="translate(-1334.48 -1035.17) scale(9.6552 9.6552)"><path transform="translate(141.23 141.9) scale(0.034)" d="M47 -700H570V-554H206V-426H512V-280H206V-146H575V0H47ZM863 -357 618 -700H807L958 -489L1108 -700H1297L1052 -357L1307 0H1118L958 -225L797 0H608Z" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path transform="translate(215.42 130)" d="M-5.500 -15.225H5.500V-5.500H15.225V5.500H5.500V15.225H-5.500V5.500H-15.225V-5.500H-5.500Z" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></g></g>
+<g transform="translate(140 220)"><g class="la-hub"><g transform="scale(0.8571) translate(-190 -130)"><circle cx="190" cy="130" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="141.23" y="141.9" font-size="34" font-weight="700">EX</text><g transform="translate(215.42 130)"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><line x1="-19" y1="0" x2="19" y2="0"/><line x1="0" y1="-19" x2="0" y2="19"/></g></g></g></g></g>
+<g transform="translate(230 220)"><g class="la-op" style="animation-delay:2.00s"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="-16" y1="-7" x2="16" y2="-7"/><line x1="-16" y1="7" x2="16" y2="7"/></g></g></g>
+<g transform="translate(410 220)"><g class="la-op" style="animation-delay:3.00s"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/></g></g></g>
+<g transform="translate(590 220)"><g class="la-op" style="animation-delay:3.80s"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/></g></g></g>
+<g transform="translate(770 220)"><g class="la-op" style="animation-delay:4.60s"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/></g></g></g>
+<g transform="translate(320 220)"><g class="la-md" style="animation-delay:2.40s"><g transform="scale(0.8571) translate(-190 -130)"><circle cx="190" cy="130" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="140.91" y="142"><tspan font-size="40" font-weight="700">EX</tspan><tspan font-size="18" font-weight="400">perts</tspan></text></g></g></g>
+<g transform="translate(500 220)"><g class="la-md" style="animation-delay:3.20s"><g transform="scale(0.8571) translate(-190 -130)"><circle cx="190" cy="130" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><g transform="translate(190 114.27) scale(.36) translate(-190 -167.5)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 195Q190 85 370 195"/><path d="M55 188.4A27 27 0 0 1 100 174.7"/><path d="M100 174.7A27 27 0 0 1 145 164.4"/><path d="M145 164.4A27 27 0 0 1 190 160.9"/><path d="M190 160.9A27 27 0 0 1 235 164.4"/><path d="M235 164.4A27 27 0 0 1 280 174.7"/><path d="M280 174.7A27 27 0 0 1 325 188.4"/><line x1="55" y1="188.4" x2="55" y2="195"/><line x1="100" y1="174.7" x2="100" y2="195"/><line x1="145" y1="164.4" x2="145" y2="195"/><line x1="190" y1="160.9" x2="190" y2="195"/><line x1="235" y1="164.4" x2="235" y2="195"/><line x1="280" y1="174.7" x2="280" y2="195"/><line x1="325" y1="188.4" x2="325" y2="195"/></g><text x="148.29" y="155.64" font-size="22.1" font-weight="600" letter-spacing="0">BRiDGE</text></g></g></g>
+<g transform="translate(680 220)"><g class="la-md" style="animation-delay:4.00s"><g transform="scale(0.8571) translate(-190 -130)"><circle cx="190" cy="130" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="163.82" y="149.6" font-size="56" font-weight="700">V</text><text x="204.31" y="149.6" font-size="56" font-weight="700">I</text></g></g></g>
+<g transform="translate(860 220)"><g class="la-md" style="animation-delay:4.80s"><g transform="scale(0.8571) translate(-190 -130)"><circle cx="190" cy="130" r="70" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><g transform="translate(190 130) scale(0.5455) translate(-127.25 -52.60)"><path d="M19.14,19.15v67.06h67.06V19.15H19.14ZM51.05,64.36h-1.57v-20.39l-9.71,13.44h-.45l-9.71-13.39v20.34h-1.6v-22.91h1.69l9.83,13.62,9.83-13.62h1.69v22.91ZM60.83,79.27h-1.68l6.61-15.36-9.62-22.46h1.68l6.75,15.77,2.03,4.85,9.06-20.61h1.68l-16.51,37.82Z"></path><path transform="translate(96.150,61.79) scale(0.036154,-0.036154)" d="M313 527Q385 527 445.0 491.5Q505 456 538 395V520H578V0H538V125Q505 64 445.0 28.5Q385 -7 313 -7Q202 -7 129 69Q55 146 55 260Q55 373 129.0 450.0Q203 527 313 527ZM473 422Q410 487 316.0 487.0Q222 487 159 422Q96 358 96.0 260.0Q96 162 159 98Q222 33 316.0 33.0Q410 33 473 98Q536 162 536.0 260.0Q536 358 473 422Z" stroke="currentColor" stroke-width="8.30" stroke-linejoin="round"></path><path transform="translate(121.337,61.79) scale(0.036154,-0.036154)" d="M313 527Q385 527 445.0 491.5Q505 456 538 395V520H578V31Q578 -82 501.0 -157.0Q424 -232 310 -232Q242 -232 183.5 -202.5Q125 -173 91 -122L130 -107Q193 -192 309 -192Q410 -192 474 -128Q540 -65 540 31L539 128Q506 65 446.5 29.0Q387 -7 313 -7Q202 -7 129 69Q55 146 55 260Q55 373 129.0 450.0Q203 527 313 527ZM473 422Q410 487 316.0 487.0Q222 487 159 422Q96 358 96.0 260.0Q96 162 159 98Q222 33 316.0 33.0Q410 33 473 98Q536 162 536.0 260.0Q536 358 473 422Z" stroke="currentColor" stroke-width="8.30" stroke-linejoin="round"></path><path transform="translate(146.524,61.79) scale(0.036154,-0.036154)" d="M579 251H96Q99 156 164 93Q229 31 327 31Q452 31 517 130L556 116Q520 58 459.5 25.5Q399 -7 327 -7Q209 -7 132 69Q55 146 55 260Q55 373 130 450Q207 527 318 527Q430 527 505.0 450.0Q580 373 580 260Q580 253 579 251ZM97 286H538Q531 373 467 431Q406 489 317.0 489.0Q228 489 167 431Q104 373 97 286Z" stroke="currentColor" stroke-width="8.30" stroke-linejoin="round"></path><path transform="translate(170.265,61.79) scale(0.036154,-0.036154)" d="M91 0V520H131V405Q151 444 195 481Q249 527 347 527Q438 527 499 466Q560 406 560 314V0H520V307Q520 384 468 436Q417 488 340 488Q252 488 191 435Q131 382 131 304V0Z" stroke="currentColor" stroke-width="8.30" stroke-linejoin="round"></path><path transform="translate(194.656,61.79) scale(0.036154,-0.036154)" d="M559 386 519 373Q491 426 439.0 456.5Q387 487 322 487Q225 487 160 422Q96 358 96.0 260.0Q96 162 160 98Q225 33 322 33Q387 33 439.0 63.5Q491 94 519 147L559 134Q526 68 463.0 30.5Q400 -7 322 -7Q207 -7 131.0 69.0Q55 145 55 260Q55 374 131 450Q208 527 322 527Q400 527 463.0 489.5Q526 452 559 386Z" stroke="currentColor" stroke-width="8.30" stroke-linejoin="round"></path><path transform="translate(170.882,8.295) scale(0.8370)" d="M60.83,79.27h-1.68l6.61-15.36-9.62-22.46h1.68l6.75,15.77,2.03,4.85,9.06-20.61h1.68l-16.51,37.82Z"></path></g></g></g></g>
+</g>
 </g>
         </svg>
       </figure>
-      <noscript><style>.logo-anim .la-low,.logo-anim .la-ring,.logo-anim .la-rot,.logo-anim .la-cp,.logo-anim .la-lab,.logo-anim .la-top,.logo-anim .la-wm{animation-play-state:running}</style></noscript>
+      <noscript><style>.logo-anim .la-wm,.logo-anim .la-hub,.logo-anim .la-md,.logo-anim .la-op{animation-play-state:running}</style></noscript>
       <script>(function(){var f=document.querySelector('.logo-anim');if(!f)return;
 function go(){f.classList.add('is-playing')}
 if(!('IntersectionObserver' in window)){go();return}

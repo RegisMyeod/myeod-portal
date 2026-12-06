@@ -32,14 +32,14 @@
   document.body.appendChild(sq);
   document.documentElement.classList.add('myeod-cursor');
 
-  /* Traînée : petits carrés orange qui s'estompent en ~0,7 s (canvas plein écran) */
+  /* Traînée : fine ligne orange qui s'estompe en ~0,7 s (canvas plein écran) */
   var LIFE = 700, MAXPTS = 240;
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147482999';
   document.body.appendChild(cv);
   var cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var trail = [], lastX = null, lastY = null, drawn = false;
+  var trail = [], lastX = null, lastY = null, drawn = false, paused = true;
   function fit() {
     cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -54,29 +54,34 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   function drawTrail(now) {
-    if (seen && !target && !hideNative) {
+    if (!(seen && !target && !hideNative)) { paused = true; }
+    else {
       var dx = x - (lastX === null ? x : lastX), dy = y - (lastY === null ? y : lastY);
       var dist = Math.sqrt(dx * dx + dy * dy);
       if (dist > 0.5) {                 /* points intermédiaires : trait continu même à grande vitesse */
         var n = Math.min(Math.ceil(dist / 4), 30);
         for (var i = 1; i <= n; i++) {
           trail.push({ x: (lastX === null ? x : lastX) + dx * i / n,
-                       y: (lastY === null ? y : lastY) + dy * i / n, t: now });
+                       y: (lastY === null ? y : lastY) + dy * i / n, t: now, b: paused && i === 1 });
         }
+        paused = false;
         if (trail.length > MAXPTS) trail.splice(0, trail.length - MAXPTS);
       }
     }
     lastX = x; lastY = y;
     if (!trail.length) { if (drawn) { cx.clearRect(0, 0, innerWidth, innerHeight); drawn = false; } return; }
     cx.clearRect(0, 0, innerWidth, innerHeight);
-    var keep = [];
+    var keep = [], prev = null;
+    cx.lineCap = 'round';
     for (var j = 0; j < trail.length; j++) {
       var p = trail[j], age = (now - p.t) / LIFE;
-      if (age >= 1) continue;
-      var a = Math.pow(1 - age, 2) * 0.55, s = SIZE * (1 - age * 0.6);
-      cx.fillStyle = 'rgba(' + ORANGE + ',' + a.toFixed(3) + ')';
-      cx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
-      keep.push(p);
+      if (age >= 1) { prev = null; continue; }
+      if (prev && !p.b) {               /* segment fin, de plus en plus pâle et mince */
+        cx.strokeStyle = 'rgba(' + ORANGE + ',' + (Math.pow(1 - age, 1.5) * 0.9).toFixed(3) + ')';
+        cx.lineWidth = 1 * (1 - age * 0.6);
+        cx.beginPath(); cx.moveTo(prev.x, prev.y); cx.lineTo(p.x, p.y); cx.stroke();
+      }
+      prev = p; keep.push(p);
     }
     trail = keep; drawn = true;
   }

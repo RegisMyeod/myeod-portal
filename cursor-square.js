@@ -1,6 +1,7 @@
 /* MyEOD — curseur carré orange (accueil, ordinateur uniquement)
    Carré orange de la charte (#FB5A23) qui suit la souris avec de l'inertie.
-   Au survol d'un lien ou d'un bouton, il s'étire en cadre autour de l'élément.
+   Il laisse une traînée qui s'efface en quelques instants. Au survol d'un lien ou
+   d'un bouton, il s'étire en cadre autour de l'élément.
    Désactivé : écrans tactiles, fenêtres < 1024 px, « réduire les animations ». */
 (function () {
   'use strict';
@@ -31,12 +32,54 @@
   document.body.appendChild(sq);
   document.documentElement.classList.add('myeod-cursor');
 
+  /* Traînée : petits carrés orange qui s'estompent en ~0,7 s (canvas plein écran) */
+  var LIFE = 700, MAXPTS = 240;
+  var cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147482999';
+  document.body.appendChild(cv);
+  var cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var trail = [], lastX = null, lastY = null, drawn = false;
+  function fit() {
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  fit(); window.addEventListener('resize', fit);
+
   var mx = -100, my = -100;            /* position réelle de la souris */
   var x = -100, y = -100;              /* position affichée (centre) */
   var w = SIZE, h = SIZE, fill = 1;    /* taille et remplissage affichés */
   var target = null, pressed = false, seen = false, hideNative = false;
 
   function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function drawTrail(now) {
+    if (seen && !target && !hideNative) {
+      var dx = x - (lastX === null ? x : lastX), dy = y - (lastY === null ? y : lastY);
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > 0.5) {                 /* points intermédiaires : trait continu même à grande vitesse */
+        var n = Math.min(Math.ceil(dist / 4), 30);
+        for (var i = 1; i <= n; i++) {
+          trail.push({ x: (lastX === null ? x : lastX) + dx * i / n,
+                       y: (lastY === null ? y : lastY) + dy * i / n, t: now });
+        }
+        if (trail.length > MAXPTS) trail.splice(0, trail.length - MAXPTS);
+      }
+    }
+    lastX = x; lastY = y;
+    if (!trail.length) { if (drawn) { cx.clearRect(0, 0, innerWidth, innerHeight); drawn = false; } return; }
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    var keep = [];
+    for (var j = 0; j < trail.length; j++) {
+      var p = trail[j], age = (now - p.t) / LIFE;
+      if (age >= 1) continue;
+      var a = Math.pow(1 - age, 2) * 0.55, s = SIZE * (1 - age * 0.6);
+      cx.fillStyle = 'rgba(' + ORANGE + ',' + a.toFixed(3) + ')';
+      cx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+      keep.push(p);
+    }
+    trail = keep; drawn = true;
+  }
 
   function frame() {
     var tx = mx, ty = my, tw = SIZE, th = SIZE, tf = 1;
@@ -56,6 +99,7 @@
     sq.style.width = w + 'px'; sq.style.height = h + 'px';
     sq.style.transform = 'translate3d(' + (x - w / 2) + 'px,' + (y - h / 2) + 'px,0)';
     sq.style.backgroundColor = 'rgba(' + ORANGE + ',' + fill.toFixed(3) + ')';
+    drawTrail(performance.now());
     requestAnimationFrame(frame);
   }
 

@@ -78,7 +78,7 @@
       if (age >= 1) { prev = null; continue; }
       if (prev && !p.b) {               /* segment fin, de plus en plus pâle et mince */
         cx.strokeStyle = 'rgba(' + ORANGE + ',' + (Math.pow(1 - age, 1.5) * 0.9).toFixed(3) + ')';
-        cx.lineWidth = 1 * (1 - age * 0.6);
+        cx.lineWidth = 3 * (1 - age * 0.6);
         cx.beginPath(); cx.moveTo(prev.x, prev.y); cx.lineTo(p.x, p.y); cx.stroke();
       }
       prev = p; keep.push(p);

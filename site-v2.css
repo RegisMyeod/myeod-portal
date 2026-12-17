@@ -377,6 +377,6 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
 .xgh{font-size:clamp(26px,2.6vw,38px);margin:clamp(64px,8vw,110px) 0 14px}
 .xpd{display:grid;grid-template-columns:1fr .9fr 1.5fr;gap:20px clamp(24px,3vw,48px);margin:0 0 30px calc(clamp(30px,2.4vw,40px) + 20px)}
 .xpd .lbl{display:block;color:var(--gold);margin-bottom:8px}.plist .a .xpd p{margin:0;max-width:none;font-size:16px;line-height:1.5;color:var(--g6)}
-.xmod span{white-space:nowrap}.xmod span:not(:last-child)::after{content:' ·';color:var(--g4)}.xmod span:not(:last-child){margin-right:.3em}
+.xpd>div{min-width:0}.xmod span{display:inline;white-space:normal}.xmod span:not(:last-child)::after{content:' ·';color:var(--g4)}.xmod span:not(:last-child){margin-right:.3em}
 .xlinks{margin-top:clamp(40px,5vw,64px)}.xlinks .blk{margin:8px 0 0}
 @media(max-width:860px){.xpd{grid-template-columns:1fr;margin-left:0}}

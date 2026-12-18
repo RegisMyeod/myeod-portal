@@ -3,6 +3,30 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=()=>typeof gsap!=='undefined';
+const EN=document.documentElement.lang==='en';
+/* ---------- Espaces insécables de la typographie française (maquette du 18/12) ---------- */
+if(!EN){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue,u=t.replace(/ ([?!;:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(u!==t)n.nodeValue=u}}
+/* ---------- EX+ : les trois groupes de profils en onglets ---------- */
+{const u0=$("ul.plist[data-xp='x']"),sec=u0&&u0.closest('section');if(sec){const hs=$$('h3.xgh',sec);if(hs.length){
+  const bar=document.createElement('div');bar.className='xtabs';bar.setAttribute('role','tablist');const descs=[];
+  const pans=hs.map((h,i)=>{const pn=document.createElement('div');pn.className='xtp'+(i?'':' on');pn.setAttribute('role','tabpanel');const ns=[];let n=h.nextElementSibling;while(n&&!n.matches('h3.xgh,.xlinks')){ns.push(n);n=n.nextElementSibling}h.before(pn);const d=ns.find(x=>x.matches('p.bint'));descs.push(d?d.innerHTML:'');ns.forEach(x=>{if(x===d){x.remove();return}x.classList.remove('rv');pn.appendChild(x)});return pn});
+  const bs=hs.map((h,i)=>{const b=document.createElement('button');b.type='button';b.className='xtab'+(i?'':' on');b.setAttribute('role','tab');b.setAttribute('aria-selected',i?'false':'true');b.innerHTML='<span class="xtt">'+h.textContent.trim()+'</span><span class="xtd">'+descs[i]+'</span>';bar.appendChild(b);h.remove();return b});
+  pans[0].before(bar);
+  bs.forEach((b,i)=>b.addEventListener('click',()=>{bs.forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-selected',j===i)});pans.forEach((p,j)=>p.classList.toggle('on',j===i));typeof ScrollTrigger!=='undefined'&&ScrollTrigger.refresh()}))}}}
+/* ---------- BRiDGE : retours d'expérience en accordéon à deux colonnes ---------- */
+{const ul=$$('ul.bproj').find(u=>u.querySelector('.bpvf img'));if(ul){const TT=EN?['Offshore oil & gas','Offshore wind']:['Oil & Gas offshore','Éolien offshore'],B=document.createElement('div');B.className='bpc';
+  [...ul.children].forEach((li,i)=>{const t=li.querySelector('button .t'),lb=t&&t.querySelector('.lbl');let st=t?[...t.childNodes].filter(n=>n!==lb).map(n=>n.textContent).join('').trim():'';if(st&&!/[.!?]$/.test(st))st+='.';
+    const list=li.querySelector('ul.bul'),src=li.querySelector('.bpvf img').getAttribute('src');const R=document.createElement('div');R.className='bpc-r'+(i?'':' open');
+    R.innerHTML=`<div class="bpc-h" role="button" tabindex="0" aria-expanded="${i?'false':'true'}"><div class="bpc-n"><span>.${String(i+1).padStart(2,'0')}</span><span></span></div><h3></h3></div><div class="bpc-c"><div><div class="bpc-b"><figure class="bpc-f" aria-hidden="true"><img src="${src}" alt="" loading="lazy"></figure><div class="bpc-l"></div></div></div></div>`;
+    R.querySelector('.bpc-n span+span').textContent=TT[i]||'';R.querySelector('h3').textContent=st;if(list)R.querySelector('.bpc-l').appendChild(list);B.appendChild(R)});
+  ul.before(B);ul.remove();const rs=[...B.children],pd=v=>'.'+String(v).padStart(2,'0');
+  const N=document.createElement('div');N.className='pnav bpc-nav';N.innerHTML=`<button type="button" class="pup" aria-label="${EN?'Previous project':'Projet précédent'}" disabled>↑</button><button type="button" class="pdn" aria-label="${EN?'Next project':'Projet suivant'}">↓</button><span class="pcnt" aria-hidden="true"><b>${pd(1)}</b><i></i><span>${pd(rs.length)}</span></span>`;B.before(N);
+  const [nu,nd]=N.querySelectorAll('button'),nb=N.querySelector('.pcnt b');let cur=0;
+  const set=j=>{if(j<0||j>=rs.length||j===cur)return;cur=j;rs.forEach((r,i)=>{const o=i===j;r.classList.toggle('open',o);r.querySelector('.bpc-h').setAttribute('aria-expanded',o)});nb.textContent=pd(j+1);nu.disabled=j===0;nd.disabled=j===rs.length-1;clearTimeout(set.t);set.t=setTimeout(()=>{if(typeof ScrollTrigger==='undefined')return;const y=scrollY;ScrollTrigger.refresh();if(Math.abs(scrollY-y)>1)scrollTo(0,y)},900)};
+  nu.addEventListener('click',()=>set(cur-1));nd.addEventListener('click',()=>set(cur+1));
+  rs.forEach((r,i)=>{const h=r.querySelector('.bpc-h');if(matchMedia('(hover:hover)').matches)h.addEventListener('mouseenter',()=>set(i));h.addEventListener('click',()=>set(i));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(i)}})});
+  const s=document.createElement('small');s.className='bano bano2';s.textContent=EN?'Information identifying stakeholders, vessels and documents has been anonymised.':'Les informations permettant d’identifier les parties prenantes, les navires et les documents ont été anonymisées.';B.after(s);
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){B.classList.add('bpc-in');io.disconnect()}},{threshold:.25});io.observe(B)}}
 
 /* ---------- Bandeau des références : défilement continu, glisser à la souris ---------- */
 {const mq=$('#mq');if(mq){const u=mq.firstElementChild;mq.appendChild(Object.assign(u.cloneNode(true),{}));mq.lastElementChild.setAttribute('aria-hidden','true');
@@ -51,6 +75,48 @@ $$('.life').forEach(lifeSlider);
 {const L=$$('.bsxl>div'),I=$$('.bsxf img');let a=0;L.forEach((el,k)=>{const on=()=>{if(k===a)return;L[a].classList.remove('on');el.classList.add('on');const im=I[k];I.forEach(x=>{x.style.zIndex=x===im?2:1});if(G()){I.forEach(x=>gsap.killTweensOf(x));gsap.fromTo(im,{clipPath:'inset(0 0 0 100%)',scale:1.08},{clipPath:'inset(0 0 0 0%)',scale:1,duration:.7,ease:'power3.out'})}else{I.forEach(x=>x.classList.remove('on'));im.classList.add('on')}a=k};el.addEventListener('mouseenter',on);el.addEventListener('click',on)})}
 
 /* ---------- Animations GSAP par page (appelées par site-v2.js) ---------- */
+/* ================= Pages À propos, Marque blanche, Informations légales (maquette du 18/12) ================= */
+const goY=y=>{window.lenis?window.lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:RM?'auto':'smooth'})};
+/* frise épinglée : rideau noir, puis cinq étapes au défilement */
+{const W=$('.aphw'),S=W&&$('.aphy',W);if(S){const ims=$$('.ayi',S),ts=$$('.ayt',S),cols=$$('.ayc>span',S),POS=[[0,1,1,1,1],[0,1,1,1,1],[0,1,2,3,3],[0,1,1,2,3]],v=$('.aphv',S),kb=$('.ayk b',S),up=$('.ayup',S),dn=$('.aydn',S),N=ts.length,C0=.12;let k=-1;
+  const geo=()=>{const r=W.getBoundingClientRect(),top=r.top+scrollY,len=W.offsetHeight-innerHeight;return[top,len]};
+  const setK=j=>{if(j===k)return;const o=k;k=j;ims.forEach((im,i)=>{im.classList.toggle('was',i===o&&o>=0);im.classList.toggle('on',i===j)});if(o>=0)setTimeout(()=>ims[o]&&ims[o].classList.remove('was'),1100);ims[j].style.zIndex=2;ims.forEach((im,i)=>{if(i!==j)im.style.zIndex=i===o?1:0});
+    ts.forEach((t,i)=>t.classList.toggle('on',i===j));cols.forEach((c,ci)=>c.style.transform=`translateY(${-POS[ci][j]}em)`);kb.textContent='.'+String(j+1).padStart(2,'0');up.disabled=j===0;dn.disabled=j===N-1};
+  const upd=()=>{const[top,len]=geo(),p=Math.min(1,Math.max(0,(scrollY-top)/Math.max(1,len)));v.style.transform=`translateY(${-Math.min(1,p/C0)*100}%)`;setK(Math.min(N-1,Math.max(0,Math.floor((p-C0)/((1-C0)/N)))))};
+  const yOf=j=>{const[top,len]=geo();return top+len*(C0+(1-C0)/N*(j+.5))};
+  up.addEventListener('click',()=>goY(yOf(Math.max(0,k-1))));dn.addEventListener('click',()=>goY(yOf(Math.min(N-1,k+1))));
+  $('.ayx',S).addEventListener('click',()=>{const[top,len]=geo();goY(top+len+innerHeight)});
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setK(0);upd()}}
+/* « Un siècle d'expérience » : le chiffre roule au survol des mots */
+{const A=$('.avd');if(A){const box=$('.avn-n',A),ws=$$('.vdp-w span',A),SY=[' ','0','1','2','3','4','5','6','7','8','9','+'];let ds=[];
+  const mk=n=>{while(ds.length<n){const d=document.createElement('span');d.className='avn-d';d.innerHTML='<span>'+SY.map(c=>`<i${c==='+'?' class="pl"':''}>${c}</i>`).join('')+'</span>';box.appendChild(d);ds.push(d)}};
+  const show=str=>{mk(Math.max(ds.length,str.length));const pad=ds.length-str.length;ds.forEach((d,i)=>{const c=i<pad?' ':str[i-pad];let idx=SY.indexOf(c);if(idx<0)idx=0;d.style.display=i<pad?'none':'';d.firstElementChild.style.transform=`translateY(${-idx}em)`})};
+  ws.forEach(w=>{const f=()=>show(w.dataset.n||'');w.addEventListener('mouseenter',f);w.addEventListener('click',f)});show(ws[0].dataset.n)}}
+/* fondateurs : « Parcours » ouvre le panneau, un seul à la fois */
+{const as=$$('.afd article');as.forEach(a=>{const b=$('.afm',a);b.addEventListener('click',()=>{const o=!a.classList.contains('o');as.forEach(x=>{x.classList.remove('o');$('.afm',x).setAttribute('aria-expanded','false')});a.classList.toggle('o',o);b.setAttribute('aria-expanded',o)})})}
+/* offres : filets tracés à l'arrivée à l'écran */
+{const as=$$('.aog article');if(as.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ln');io.unobserve(e.target)}}),{threshold:.3});as.forEach((a,i)=>{a.style.transitionDelay='0s';a.style.setProperty('--d',i);io.observe(a)})}}
+/* Missions mondiales : deux mots qui s'écartent, étoile de pays qui tourne */
+{const W=$('.aww');if(W){const w1=$('.aww-w1>span',W),w2=$('.aww-w2>span',W),st=$('.aww-st',W),g=$('.aww-g',W);
+  const CC='FR NO GB NL DK DE BE ES PT IT GR TR CY EG LY TN DZ MA MR SN GN SL LR CI GH TG BJ NG CM GQ GA CG CD AO NA ZA MZ TZ KE MG SA AE QA OM KW BH IQ IL KZ AZ TM RU IN LK BD MM TH MY SG ID BN VN PH CN KR JP TW AU NZ PG US CA MX TT VE CO BR GY SR AR CL PE EC IE PL'.split(' ');
+  let DN=null;try{DN=new Intl.DisplayNames([EN?'en':'fr'],{type:'region'})}catch(e){}
+  const n=CC.length,P=CC.map((c,i)=>{const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.39996;return[Math.cos(t)*r,y,Math.sin(t)*r]});
+  const NS='http://www.w3.org/2000/svg',L=P.map(()=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',0);l.setAttribute('y1',0);g.appendChild(l);return l});
+  const T=CC.map(c=>{const e=document.createElement('span');e.className='aww-l';e.textContent=DN?DN.of(c):c;st.appendChild(e);return e});
+  let vis=false,a=0,lt=0;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(W);
+  const words=()=>{const r=W.getBoundingClientRect(),len=W.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,len))),q=Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight));
+    const rise=(1-Math.min(1,q*1.15))*100,sp=innerWidth>760?Math.min(1,Math.max(0,p-.05)/.6):1;const dx=(1-Math.min(1,sp))*14;w1.style.transform=`translate(${dx}vw,${rise}%)`;w2.style.transform=`translate(${-dx}vw,${rise}%)`};
+  const loop=now=>{requestAnimationFrame(loop);if(!vis)return;words();if(RM&&lt)return;const dt=lt?Math.min(50,now-lt):16;lt=now;a+=dt*.00012;const W2=st.clientWidth/2,ca=Math.cos(a),sa=Math.sin(a),tl=.35,ct=Math.cos(tl),stl=Math.sin(tl);
+    P.forEach((q,i)=>{let x=q[0]*ca+q[2]*sa,z=-q[0]*sa+q[2]*ca,y=q[1];const y2=y*ct-z*stl,z2=y*stl+z*ct,f=1/(1.9-z2*.5),X=x*f*100,Y=y2*f*62;
+      L[i].setAttribute('x2',X.toFixed(1));L[i].setAttribute('y2',Y.toFixed(1));L[i].style.opacity=(.12+.45*(z2+1)/2).toFixed(2);
+      const e=T[i],o=z2>.15?Math.min(1,(z2-.15)*2.2):0;e.style.opacity=o.toFixed(2);if(o>0)e.style.transform=`translate(${(W2+X*W2/100).toFixed(1)}px,${(W2+Y*W2/100).toFixed(1)}px) translate(${X<0?'-100%':'0'},-50%) translate(${X<0?-6:6}px,0)`})};
+  requestAnimationFrame(loop)}}
+/* Marque blanche : « MyEOD » se brouille et devient « Votre marque », puis revient */
+{const t=$('.mbt');if(t){const A=t.dataset.a,B=t.dataset.b,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';let cur=A;
+  const scr=(to,done)=>{const from=cur,len=Math.max(from.length,to.length),t0=performance.now(),D=900;const f=now=>{const p=Math.min(1,(now-t0)/D);let s='';for(let i=0;i<len;i++){const th=i/len*.6+.3;s+=p>=th?(to[i]||''):(i<from.length||i<to.length)?(to[i]===' '?' ':CH[(Math.random()*CH.length)|0]):''}t.textContent=s;if(p<1)requestAnimationFrame(f);else{t.textContent=to;cur=to;done&&done()}};requestAnimationFrame(f)};
+  if(!RM){const cyc=()=>setTimeout(()=>scr(B,()=>setTimeout(()=>scr(A,cyc),2200)),1800);cyc()}}}
+/* Informations légales : rubrique active dans le sommaire */
+{const ls=$$('.lgn a');if(ls.length){const ss=ls.map(a=>$(a.getAttribute('href')));const upd=()=>{let k=0;ss.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',upd,{passive:true});upd()}}
 window.MYEOD_PAGE=({gsap,ScrollTrigger,E,d,root,VIEW,mouse})=>{
   /* communs */
   $$('.cmp',root).forEach(c=>gsap.timeline({scrollTrigger:{trigger:c,start:'top 80%'}})

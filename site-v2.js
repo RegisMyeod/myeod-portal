@@ -114,7 +114,7 @@ if(!hasG||RM){if(pre)pre.style.display='none';if(window.MYEOD_STATIC)window.MYEO
 gsap.registerPlugin(ScrollTrigger);
 const E='cubic-bezier(.62,.05,.01,.99)';
 let lenis=null,mx=0,my=0;
-if(typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+if(typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.09});window.lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 gsap.ticker.add(()=>{if(hd.classList.contains('mn'))maskLogo()});
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 
@@ -172,7 +172,7 @@ function setup(d){
   $$('.faq h2.split',root).forEach(h=>{const ws=$$('.w',h),tops=[...new Set(ws.map(w=>w.offsetTop))].sort((x,y)=>x-y);gsap.from(ws.map(w=>w.firstElementChild),{yPercent:115,duration:1.1,ease:'power3.out',delay:i=>tops.indexOf(ws[i].offsetTop)*.28,scrollTrigger:{trigger:h,start:'top 88%'}})});
   gsap.utils.toArray($$('.rv',root)).forEach(el=>gsap.fromTo(el,{opacity:0,y:40,clipPath:'inset(100% 0 0 0)'},{opacity:1,y:0,clipPath:'inset(0% 0 0 0)',duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'},clearProps:'clipPath'}));
   $$('[data-count]',root).forEach(b=>{const o={v:0},n=+b.dataset.count,t=b.querySelector('.num');t.textContent=0;gsap.to(o,{v:n,duration:2,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 88%'},onUpdate:()=>t.textContent=Math.round(o.v)})});
-  gsap.matchMedia().add('(min-width:761px)',()=>{const H=$('.hero,.xh',root);if(H&&VIEW!=='bridge')ScrollTrigger.create({trigger:H,start:'top top',end:'bottom top',pin:true,pinSpacing:false})});
+  gsap.matchMedia().add('(min-width:761px)',()=>{const H=$('.hero,.xh',root);if(H&&VIEW!=='bridge'&&VIEW!=='apropos')ScrollTrigger.create({trigger:H,start:'top top',end:'bottom top',pin:true,pinSpacing:false})});
   $$('.steps',root).forEach(g=>{g.classList.add('lmask');ScrollTrigger.create({trigger:g,start:'top 85%',once:true,onEnter:()=>g.classList.add('lin')})});
   $$('.steps',root).forEach(s=>gsap.fromTo($$('.n',s),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1.1,ease:E,stagger:.14,delay:.15,scrollTrigger:{trigger:s,start:'top 82%'}}));
   $$('.cols3',root).forEach(c=>gsap.timeline({scrollTrigger:{trigger:c,start:'top 82%'}})
@@ -182,7 +182,7 @@ function setup(d){
   $$('.bfacts',root).forEach(b=>gsap.fromTo($$(':scope>div',b),{opacity:0,y:-36,clipPath:'inset(0 0 100% 0)'},{opacity:1,y:0,clipPath:'inset(0 0 0% 0)',duration:1,ease:'power3.out',stagger:.12,clearProps:'clipPath',scrollTrigger:{trigger:b,start:'top 88%'}}));
   $$('.bkw',root).forEach(W=>{const D=$$(':scope>div',W);gsap.from(D,{opacity:0,y:24,duration:.9,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:W,start:'top 85%'}});
     const li=$('.bkl i',W);if(li)gsap.fromTo(li,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:W,start:'top 80%',end:'bottom 45%',scrub:true,onUpdate:s=>D.forEach((x,i)=>x.classList.toggle('on',s.progress>=i/(D.length-1)-.02))}})});
-  $$('.bproj',root).forEach(u=>gsap.from($$(':scope>li',u),{x:-40,opacity:0,duration:.9,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:u,start:'top 85%'}}));
+  $$('.bproj',root).filter(u=>!u.closest('.xtp')).forEach(u=>gsap.from($$(':scope>li',u),{x:-40,opacity:0,duration:.9,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:u,start:'top 85%'}}));
   if($('.cwrap',root)){const cs=$$('.comp a',root),ord=cs.map((c,k)=>k).sort(()=>Math.random()-.5);gsap.fromTo(cs,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.9,ease:E,clearProps:'clipPath',delay:k=>ord.indexOf(k)*.18,scrollTrigger:{trigger:$('.cwrap',root),start:'top 85%'}})}
   $$('.ask .btns',root).forEach(b=>gsap.from(b,{opacity:0,y:24,duration:1,ease:'power3.out',delay:.25,scrollTrigger:{trigger:b,start:'top 90%'}}));
   spiral(d);

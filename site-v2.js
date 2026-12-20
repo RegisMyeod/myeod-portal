@@ -87,7 +87,7 @@ function maskLogo(){if(!hd.classList.contains('mn')){linv.style.clipPath='inset(
   linv.style.clipPath=a<b?`inset(${a-L.top}px 0 ${L.bottom-b}px 0)`:'inset(100% 0 0 0)'}
 function hdState(){const y=scrollY,xh=$('.hero,.xh',root),heroH=xh?(xh.closest('.pin-spacer')||xh).offsetHeight-70:-1;
   hd.classList.toggle('ln',VIEW!=='accueil');hd.classList.toggle('lt',y>heroH);hd.classList.toggle('sm',y>40);
-  if(Math.abs(y-lastY)>4){const dn=y>lastY&&y>160;hd.classList.toggle('mn',dn);if(dn)esp&&esp.classList.remove('o')}
+  if(Math.abs(y-lastY)>4){const dn=y>lastY&&y>160&&!hd.matches(':hover');hd.classList.toggle('mn',dn);if(dn)esp&&esp.classList.remove('o')}
   maskLogo();lastY=y}
 addEventListener('scroll',hdState,{passive:true});hdState();
 const setHdh=()=>document.documentElement.style.setProperty('--hdh',Math.ceil(hd.getBoundingClientRect().height)+'px');new ResizeObserver(setHdh).observe(hd);setHdh();

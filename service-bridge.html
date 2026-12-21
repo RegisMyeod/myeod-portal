@@ -254,9 +254,12 @@
 .simov iframe{flex:1;width:100%;border:0;display:block}
 .simx{align-self:stretch;min-height:44px;padding:0 18px;background:#0d0d0d;color:#fff;border:0;border-bottom:1px solid #2c2c2c;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-align:right;padding-top:env(safe-area-inset-top)}
 </style>
-<script>{const O=document.getElementById('simov'),F=O.querySelector('iframe'),X=O.querySelector('.simx');let last=null;
-const open=b=>{last=b;const u=(b.dataset.sim||'assets/sim/accostage-rov.html');if(F.getAttribute('src')!==u)F.src=u;O.hidden=false;document.documentElement.style.overflow='hidden';window.lenis&&window.lenis.stop();X.focus()};
-const close=()=>{O.hidden=true;document.documentElement.style.overflow='';window.lenis&&window.lenis.start();last&&last.focus()};
+<script>{const O=document.getElementById('simov'),X=O.querySelector('.simx');let F=O.querySelector('iframe'),last=null,y=0;
+const open=b=>{last=b;y=window.scrollY;const u=(b.dataset.sim||'assets/sim/accostage-rov.html');if(F.getAttribute('src')!==u){const n=F.cloneNode(false);n.setAttribute('src',u);F.replaceWith(n);F=n}O.hidden=false;document.documentElement.style.overflow='hidden';window.lenis&&window.lenis.stop();if(!(history.state&&history.state.simov))history.pushState({simov:1},'',location.href);X.focus()};
+const shut=()=>{if(O.hidden)return;O.hidden=true;document.documentElement.style.overflow='';window.lenis&&window.lenis.start();window.scrollTo(0,y);window.lenis&&window.lenis.scrollTo&&window.lenis.scrollTo(y,{immediate:true});last&&last.focus({preventScroll:true})};
+const close=()=>{if(history.state&&history.state.simov)history.back();else shut()};
+window.addEventListener('popstate',()=>{if(!O.hidden)shut()});
+if(history.state&&history.state.simov)history.replaceState(null,'',location.href);
 document.addEventListener('click',e=>{const b=e.target.closest('.simgo');if(b){e.preventDefault();e.stopPropagation();open(b)}},true);
 X.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!O.hidden)close()})}</script>
 

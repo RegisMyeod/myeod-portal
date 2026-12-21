@@ -240,11 +240,26 @@
     <div class="ph"><span class="n">M7</span><span class="lbl bgp">Closing</span><h3>Consolidation &amp; Closing</h3><ul class="bul"><li>Preserve the knowledge needed for the next stages in the life of the installations.</li></ul></div>
   </div></div></div></div>
   <div class="bmore"><div class="bmq"><p class="rv">Whatever your needs, we work from day one on the consistency of the final documentation, to ensure the quality of your deliverables from A to Z.</p><div class="btns rv"><a class="btn f bsq" href="contact-en.html"><span>Build your BRiDGE offer</span><i class="sq" aria-hidden="true"></i></a></div></div>
-    <div class="bsx"><figure class="bsxf" aria-hidden="true"><img src="assets/v2/life/phase-04.jpg" alt="" class="on" loading="lazy"><img src="assets/v2/life/phase-06.jpg" alt="" loading="lazy"></figure><div class="bsxl"><h3 class="bsxs">Special modules · outside the bundles</h3>
+    <div class="bsx"><figure class="bsxf" aria-hidden="true"><img src="assets/v2/life/phase-04.jpg" alt="" class="on" loading="lazy"><img src="assets/sim/accostage-rov.jpg" alt="" class="sim" loading="lazy"></figure><div class="bsxl"><h3 class="bsxs">Special modules · outside the bundles</h3>
       <div class="on"><span class="n">MDm</span><h3>DIMCON &amp; Metrology</h3><div class="bsx2"><div><span class="lbl">Dimensional Control</span><p>At the yard, before metrology: static LiDAR, photogrammetry and total station, with point clouds referenced to the CRP.</p></div><div><span class="lbl">Subsea metrology</span><p>Subsea LiDAR, targets, calibration and comparison with reports, to prepare operations and consolidate data and deliverables.</p></div></div></div>
-      <div><span class="n">MDev</span><h3>Custom developments</h3><p class="bsxp">Development of features specific to the client’s needs and to the project’s technical requirements.</p></div>
+      <div><span class="n">MDev</span><h3>Custom developments</h3><p class="bsxp">Development of features specific to the client’s needs and to the project’s technical requirements.</p><p class="bsxp simcap">Example: 3D simulation of an ROV docking on a suction pile.</p><p class="simb"><button type="button" class="btn f bsq simgo"><span>Launch the simulation</span><i class="sq" aria-hidden="true"></i></button></p></div>
     </div></div></div>
 </section>
+<div class="simov" id="simov" hidden role="dialog" aria-modal="true" aria-label="3D simulation · ROV docking"><button type="button" class="simx">Close the simulation ×</button><iframe title="3D simulation · ROV docking" allow="fullscreen"></iframe></div>
+<style>
+.bsxl .simcap,.bsxl .simb{grid-column:2}.bsxl .simb{margin:6px 0 0}.bsxl>div:not(.on) .simgo{opacity:.55}.simgo{cursor:pointer;font-family:inherit}
+.bsxf img.sim,.bsxm img[src*="accostage-rov"]{filter:none;object-position:50% 50%}
+.bsxm-i .simcap{margin-top:12px}.bsxm-i .simb{margin:18px 0 0}
+.simov{position:fixed;inset:0;z-index:10000;background:#0d0d0d;display:flex;flex-direction:column}.simov[hidden]{display:none}
+.simov iframe{flex:1;width:100%;border:0;display:block}
+.simx{align-self:stretch;min-height:44px;padding:0 18px;background:#0d0d0d;color:#fff;border:0;border-bottom:1px solid #2c2c2c;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-align:right;padding-top:env(safe-area-inset-top)}
+</style>
+<script>{const O=document.getElementById('simov'),F=O.querySelector('iframe'),X=O.querySelector('.simx');let last=null;
+const open=b=>{last=b;if(!F.getAttribute('src'))F.src='assets/sim/accostage-rov.html#en';O.hidden=false;document.documentElement.style.overflow='hidden';window.lenis&&window.lenis.stop();X.focus()};
+const close=()=>{O.hidden=true;document.documentElement.style.overflow='';window.lenis&&window.lenis.start();last&&last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.simgo');if(b){e.preventDefault();e.stopPropagation();open(b)}},true);
+X.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!O.hidden)close()})}</script>
+
 
 <section class="band dark imp" id="comparaison" style="padding-block:clamp(56px,7vw,110px)">
   <p class="sur">Your needs, our resources</p>

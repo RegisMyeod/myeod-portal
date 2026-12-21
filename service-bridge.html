@@ -240,11 +240,26 @@
     <div class="ph"><span class="n">M7</span><span class="lbl bgp">Clôture</span><h3>Consolidation &amp; Closing</h3><ul class="bul"><li>Préserver les connaissances utiles aux prochaines étapes de la vie des installations.</li></ul></div>
   </div></div></div></div>
   <div class="bmore"><div class="bmq"><p class="rv">Quels que soient vos besoins, nous travaillons dès le premier jour à la cohérence de la documentation finale, pour assurer la qualité de vos livrables de A à Z.</p><div class="btns rv"><a class="btn f bsq" href="contact.html"><span>Composer votre offre BRiDGE</span><i class="sq" aria-hidden="true"></i></a></div></div>
-    <div class="bsx"><figure class="bsxf" aria-hidden="true"><img src="assets/v2/life/phase-04.jpg" alt="" class="on" loading="lazy"><img src="assets/v2/life/phase-06.jpg" alt="" loading="lazy"></figure><div class="bsxl"><h3 class="bsxs">Modules spéciaux · hors groupement</h3>
+    <div class="bsx"><figure class="bsxf" aria-hidden="true"><img src="assets/v2/life/phase-04.jpg" alt="" class="on" loading="lazy"><img src="assets/sim/accostage-rov.jpg" alt="" class="sim" loading="lazy"></figure><div class="bsxl"><h3 class="bsxs">Modules spéciaux · hors groupement</h3>
       <div class="on"><span class="n">MDm</span><h3>DIMCON &amp; Metrology</h3><div class="bsx2"><div><span class="lbl">Dimensional Control</span><p>Au yard, avant la métrologie : LiDAR fixe, photogrammétrie et station totale, avec des nuages de points référencés au CRP.</p></div><div><span class="lbl">Métrologie subsea</span><p>LiDAR subsea, cibles, calage et comparaison avec les rapports, pour préparer les opérations et consolider données et livrables.</p></div></div></div>
-      <div><span class="n">MDev</span><h3>Développements sur mesure</h3><p class="bsxp">Développement de fonctionnalités spécifiques aux besoins du client et aux exigences techniques du projet.</p></div>
+      <div><span class="n">MDev</span><h3>Développements sur mesure</h3><p class="bsxp">Développement de fonctionnalités spécifiques aux besoins du client et aux exigences techniques du projet.</p><p class="bsxp simcap">Exemple : simulation 3D de l’accostage d’un ROV sur un pieu à succion.</p><p class="simb"><button type="button" class="btn f bsq simgo"><span>Lancer la simulation</span><i class="sq" aria-hidden="true"></i></button></p></div>
     </div></div></div>
 </section>
+<div class="simov" id="simov" hidden role="dialog" aria-modal="true" aria-label="Simulation 3D · accostage ROV"><button type="button" class="simx">Fermer la simulation ×</button><iframe title="Simulation 3D · accostage ROV" allow="fullscreen"></iframe></div>
+<style>
+.bsxl .simcap,.bsxl .simb{grid-column:2}.bsxl .simb{margin:6px 0 0}.bsxl>div:not(.on) .simgo{opacity:.55}.simgo{cursor:pointer;font-family:inherit}
+.bsxf img.sim,.bsxm img[src*="accostage-rov"]{filter:none;object-position:50% 50%}
+.bsxm-i .simcap{margin-top:12px}.bsxm-i .simb{margin:18px 0 0}
+.simov{position:fixed;inset:0;z-index:10000;background:#0d0d0d;display:flex;flex-direction:column}.simov[hidden]{display:none}
+.simov iframe{flex:1;width:100%;border:0;display:block}
+.simx{align-self:stretch;min-height:44px;padding:0 18px;background:#0d0d0d;color:#fff;border:0;border-bottom:1px solid #2c2c2c;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-align:right;padding-top:env(safe-area-inset-top)}
+</style>
+<script>{const O=document.getElementById('simov'),F=O.querySelector('iframe'),X=O.querySelector('.simx');let last=null;
+const open=b=>{last=b;if(!F.getAttribute('src'))F.src='assets/sim/accostage-rov.html';O.hidden=false;document.documentElement.style.overflow='hidden';window.lenis&&window.lenis.stop();X.focus()};
+const close=()=>{O.hidden=true;document.documentElement.style.overflow='';window.lenis&&window.lenis.start();last&&last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.simgo');if(b){e.preventDefault();e.stopPropagation();open(b)}},true);
+X.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!O.hidden)close()})}</script>
+
 
 <section class="band dark imp" id="comparaison" style="padding-block:clamp(56px,7vw,110px)">
   <p class="sur">Vos besoins, nos ressources</p>

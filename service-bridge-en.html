@@ -228,23 +228,40 @@
   <p class="bimg rv">Because imagery is data too, <a href="service-visual-intelligence-en.html"><span data-slide>Visual Intelligence</span> <span class="lar">→</span></a> and <a href="my-agency/?lang=en"><span data-slide>My agency</span> <span class="lar">→</span></a> also enrich this knowledge base.</p>
 </section>
 
-<section class="life" id="cas-usages">
-  <div class="top bmt"><p class="sur">The modules</p><div class="bmr"><h2 class="split">Each module<br>is a bridge</h2><p class="bmi rv">Seven operational modules support the project from preparation to closing, complemented by two specific modules. The offer adapts to each project: modules activated à la carte or full BRiDGE deployment.</p></div></div>
-  <div class="lwrap"><div class="lin"><div class="lnav"><span class="hint lbl">Scroll</span><div class="larr"><button type="button" class="lprev" aria-label="Previous module">←</button><button type="button" class="lnext" aria-label="Next module">→</button></div><div class="lcnt" aria-hidden="true"><b>.01</b><i></i><span>.07</span></div></div><div class="prog" style="top:28px"><i></i></div><div class="lclip"><div class="track">
-    <div class="ph on"><span class="n">M1</span><span class="lbl bgp">Preparation</span><h3>Tendering</h3><ul class="bul"><li>Anticipate the difficulties that could affect offshore operations.</li></ul></div>
-    <div class="ph"><span class="n">M2</span><span class="lbl bgp">Preparation</span><h3>Engineering</h3><ul class="bul"><li>Anticipate the difficulties that could affect offshore operations.</li></ul></div>
-    <div class="ph"><span class="n">M3</span><span class="lbl bgp">Preparation</span><h3>Mobilisation &amp; Calibration</h3><ul class="bul"><li>Anticipate the difficulties that could affect offshore operations.</li></ul></div>
-    <div class="ph"><span class="n">M4</span><span class="lbl bgp">Operations · daily</span><h3>Daily ops follow-up</h3><ul class="bul"><li>Maintain a common reading of the situation between onshore and offshore teams, including during crew changes.</li></ul></div>
-    <div class="ph"><span class="n">M5</span><span class="lbl bgp">Operations · weekly</span><h3>Weekly deliverables &amp; QC</h3><ul class="bul"><li>Maintain a common reading of the situation between onshore and offshore teams, including during crew changes.</li></ul></div>
-    <div class="ph"><span class="n">M6</span><span class="lbl bgp">Operations · monthly</span><h3>Monthly status &amp; Handover</h3><ul class="bul"><li>Maintain a common reading of the situation between onshore and offshore teams, including during crew changes.</li></ul></div>
-    <div class="ph"><span class="n">M7</span><span class="lbl bgp">Closing</span><h3>Consolidation &amp; Closing</h3><ul class="bul"><li>Preserve the knowledge needed for the next stages in the life of the installations.</li></ul></div>
-  </div></div></div></div>
-  <div class="bmore"><div class="bmq"><p class="rv">Whatever your needs, we work from day one on the consistency of the final documentation, to ensure the quality of your deliverables from A to Z.</p><div class="btns rv"><a class="btn f bsq" href="contact-en.html"><span>Build your BRiDGE offer</span><i class="sq" aria-hidden="true"></i></a></div></div>
-    <div class="bsx"><figure class="bsxf" aria-hidden="true"><img src="assets/sim/emboitement-manifold.jpg" alt="" class="on sim" loading="lazy"><img src="assets/sim/accostage-rov.jpg" alt="" class="sim" loading="lazy"></figure><div class="bsxl"><h3 class="bsxs">Special modules · outside the bundles</h3>
-      <div class="on"><span class="n">MDm</span><h3>Dimcon &amp; Metrology</h3><div class="bsx2"><div><span class="lbl">Dimensional Control</span><p>At the yard, before metrology: static LiDAR, photogrammetry and total station, with point clouds referenced to the CRP.</p></div><div><span class="lbl">Subsea metrology</span><p>Subsea LiDAR, targets, calibration and comparison with reports, to prepare operations and consolidate data and deliverables.</p></div></div><p class="bsxp simcap">Example: 3D simulation of a manifold landing on its foundation, fitted to the seabed survey.</p><p class="simb"><button type="button" class="btn f bsq simgo" data-sim="assets/sim/emboitement-manifold.html?v=3"><span>Launch the simulation</span><i class="sq" aria-hidden="true"></i></button></p></div>
-      <div><span class="n">MDev</span><h3>Custom developments</h3><p class="bsxp">Development of features specific to the client’s needs and to the project’s technical requirements.</p><p class="bsxp simcap">Example: 3D simulation of an ROV docking on a suction pile.</p><p class="simb"><button type="button" class="btn f bsq simgo" data-sim="assets/sim/accostage-rov.html"><span>Launch the simulation</span><i class="sq" aria-hidden="true"></i></button></p></div>
-    </div></div></div>
+<style>
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut);row-gap:48px;margin-top:clamp(8px,1vw,16px)}
+.bens article{position:relative;display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:clamp(18px,1.8vw,26px)}
+.bens .n{font-size:19px;font-weight:600;color:var(--gold)}
+.bens h3{font-size:clamp(24px,2.3vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:10px 0 22px}
+.bens .lbl{display:block;margin:0 0 8px}
+.bens ul{list-style:none;margin:0 0 26px;padding:0}
+.bens li{padding:10px 0;border-bottom:1px solid var(--g2);line-height:1.35}
+.bens .bfq{margin:-12px 0 26px;font-size:14px;color:var(--g6);line-height:1.45}
+.bens .bben{margin-top:auto;padding-top:4px}
+.bens .bben p{margin:0;font-weight:500;line-height:1.4}
+#cas-usages h2,.bsph h2{font-size:var(--h2);max-width:27ch;margin:0 0 clamp(24px,2.6vw,40px)}
+.bsph{margin:0 0 clamp(40px,5vw,72px)}
+.bsph .sur{margin:0 0 18px}
+@media(max-width:860px){.bens{grid-template-columns:1fr;row-gap:44px}}
+</style>
+<section class="band" id="cas-usages">
+  <p class="sur">BRiDGE services</p>
+  <h2 class="split">Support tailored<br>to every project phase</h2>
+  <p class="bint rv">From preparation to closing, BRiDGE combines professional expertise and control tools to keep your data and deliverables consistent. Each intervention can be called on separately or built into continuous support.</p>
+  <div class="bens">
+    <article class="rv"><span class="n">01</span><h3>Preparation</h3><span class="lbl">Services offered</span><ul><li>Tendering</li><li>Engineering review</li><li>Mobilisation &amp; calibration</li></ul><div class="bben"><span class="lbl">Client benefit</span><p>Identify gaps and clear blocking points before operations.</p></div></article>
+    <article class="rv"><span class="n">02</span><h3>Operations monitoring</h3><span class="lbl">Services offered</span><ul><li>Daily monitoring</li><li>Data and deliverables checks</li><li>Periodic reviews &amp; crew changes</li></ul><p class="bfq">Monitoring and deliverable frequency adapts to your organisation: daily, weekly or monthly.</p><div class="bben"><span class="lbl">Client benefit</span><p>Share reliable information between shore and vessel and keep operations continuous.</p></div></article>
+    <article class="rv"><span class="n">03</span><h3>Closing &amp; handover</h3><span class="lbl">Services offered</span><ul><li>Document consolidation</li><li>Final deliverables verification</li><li>Capturing lessons learned</li></ul><div class="bben"><span class="lbl">Client benefit</span><p>Hand over consistent, traceable and reusable documentation.</p></div></article>
+  </div>
 </section>
+<section class="bspec" id="besoins-specifiques"><div class="bmore" style="padding-top:clamp(24px,3vw,48px)">
+  <div class="bsph"><p class="sur">Specific needs</p><h2 class="split">Complementary expertise</h2></div>
+  <div class="bsx"><figure class="bsxf" aria-hidden="true"><img src="assets/sim/emboitement-manifold.jpg" alt="" class="on sim" loading="lazy"><img src="assets/sim/accostage-rov.jpg" alt="" class="sim" loading="lazy"></figure><div class="bsxl">
+      <div class="on"><span class="n">.01</span><h3>Dimensional control &amp; metrology</h3><p class="bsxp">Acquisition, registration and data comparison to prepare assemblies and verify the geometric compliance of structures.</p><p class="bsxp simcap">Example: 3D simulation of a manifold landing on its foundation, fitted to the seabed survey.</p><p class="simb"><button type="button" class="btn f bsq simgo" data-sim="assets/sim/emboitement-manifold.html?v=3"><span>Launch the simulation</span><i class="sq" aria-hidden="true"></i></button></p></div>
+      <div><span class="n">.02</span><h3>Custom developments</h3><p class="bsxp">Tools, analyses and simulations designed for your project’s specific requirements.</p><p class="bsxp simcap">Example: 3D simulation of an ROV docking on a suction pile.</p><p class="simb"><button type="button" class="btn f bsq simgo" data-sim="assets/sim/accostage-rov.html"><span>Launch the simulation</span><i class="sq" aria-hidden="true"></i></button></p></div>
+    </div></div>
+  <div class="btns rv" style="margin-top:clamp(40px,5vw,72px)"><a class="btn f bsq" href="contact-en.html"><span>Identify the right services for your project</span><i class="sq" aria-hidden="true"></i></a></div>
+</div></section>
 <div class="simov" id="simov" hidden role="dialog" aria-modal="true" aria-label="3D simulation"><button type="button" class="simx">Close the simulation ×</button><iframe title="3D simulation" allow="fullscreen"></iframe></div>
 <style>
 .bsxl .simcap,.bsxl .simb{grid-column:2}.bsxl .simb{margin:6px 0 0}.bsxl>div:not(.on) .simgo{opacity:.55}.simgo{cursor:pointer;font-family:inherit}

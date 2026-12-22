@@ -13,6 +13,7 @@
  add('6','Nos escales','Our destinations','img[data-pick^="e"]:not([data-pick="eq"])','escales',7);
  add('71','Domaine · Industrie & Énergie','Industry & Energy','img[data-pick="d0"]','domaines');
  add('72','Domaine · Construction','Construction','img[data-pick="d1"]','domaines');
+ add('75','Domaine · Aéronautique','Aeronautics & Aviation','img[data-pick="d4"]','domaines');
  add('73','Domaine · Naval & Nautisme','Naval & Marine','img[data-pick="d2"]','domaines');
  add('74','Domaine · Innovation','Innovation','img[data-pick="d3"]','domaines');
  add('81','Visual Intelligence · Illustration','Visual Intelligence · Illustration','img[data-pick="vt"]','vi');
@@ -31,6 +32,7 @@
  add('117','Bandeau · Villes','Strip · Cities','.agency-universes','agency-universes',32,'main',{strip:true,universe:'cities'});
  add('118','Bandeau · Art','Strip · Art','.agency-universes','agency-universes',32,'main',{strip:true,universe:'art'});
  add('119','Bandeau · Voyages','Strip · Travel','.agency-universes','agency-universes',32,'main',{strip:true,universe:'travel'});
+ add('120','Bandeau · Aéronautique','Strip · Aeronautics','.agency-universes','agency-universes',32,'main',{strip:true,universe:'aviation'});
  const team={'4':['041','main'],'4:portrait':['042','portrait'],'4:portrait_regis':['043','portrait_regis']};
  for(const a of areas)if(team[a.id]){a.section=team[a.id][0];a.variant='main';}
  function sources(photo,area){

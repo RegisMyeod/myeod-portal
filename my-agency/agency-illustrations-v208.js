@@ -31,7 +31,19 @@
   parent.postMessage({type:'myeod-opening-ready'},location.origin);return;
  }
  const opening=[...document.querySelectorAll('img[data-pick="hero"]')];
- try{const r=await fetch(host+'/functions/v1/agency-opening?areas=all',{headers:{apikey:'sb_publishable_owbl6MuPlOfMYAOPMxQ8Hg_deQuxLWi'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Unavailable');const data=await r.json();for(const result of data.areas||[]){const area=registry.areas.find(a=>a.id===result.area);if(area)apply(area,result.photos);}if(!data.areas?.some(a=>a.area==='0'))throw Error('No opening');}
+ /* About one visit in four opens on one of five aviation photographs (both languages show the same one). */
+ const AVIATION=[
+  ['Jet régional et marquages au sol (Mozambique)','Regional jet and ground markings (Mozambique)'],
+  ['Embarquement dans un jet régional (Mozambique)','Boarding a regional jet (Mozambique)'],
+  ['Tableau de bord d’un avion léger de collection (France)','Instrument panel of a vintage light aircraft (France)'],
+  ['Étangs littoraux vus du ciel (France)','Coastal lagoons seen from the air (France)'],
+  ['Avion de travail aérien à basse altitude (France)','Aerial work aircraft flying low (France)','78% 30%']
+ ];
+ const aviation=Math.random()<0.25?Math.floor(Math.random()*AVIATION.length):-1;
+ if(aviation>=0)for(const img of opening){const [fr,en,position]=AVIATION[aviation],base='assets/opening/aviation-'+(aviation+1);
+  img.dataset.agencyImage='aviation-'+(aviation+1);img.alt=img.closest('.lang')?.dataset.lang==='en'?en:fr;if(position)img.style.objectPosition=position;
+  img.fetchPriority='high';img.decoding='async';img.onload=()=>img.classList.add('ld');img.sizes='100vw';img.srcset=base+'-1280.jpg 1280w, '+base+'.jpg 2560w';img.src=base+'.jpg';}
+ try{const r=await fetch(host+'/functions/v1/agency-opening?areas=all',{headers:{apikey:'sb_publishable_owbl6MuPlOfMYAOPMxQ8Hg_deQuxLWi'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Unavailable');const data=await r.json();for(const result of data.areas||[]){if(aviation>=0&&result.area==='0')continue;const area=registry.areas.find(a=>a.id===result.area);if(area)apply(area,result.photos);}if(!data.areas?.some(a=>a.area==='0'))throw Error('No opening');}
  catch(_){for(const img of opening)if(!img.dataset.agencyImage&&img.dataset.agencyFallback)img.src=img.dataset.agencyFallback;}
  finally{for(const section of document.querySelectorAll('.agency-universes'))section.dispatchEvent(new CustomEvent('myeod-universe-galleries-ready'));}
 })();

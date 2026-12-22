@@ -179,7 +179,7 @@ function setup(d){
     .from($$('article',c),{opacity:0,y:40,duration:.9,ease:'power3.out',stagger:.15})
     .from($$('h3',c),{opacity:0,y:12,duration:.6,ease:'power2.out',stagger:.1},'-=.6')
     .from($$('article p',c),{opacity:0,y:10,duration:.6,ease:'power2.out',stagger:.1},'-=.45'));
-  $$('.bfacts',root).forEach(b=>gsap.fromTo($$(':scope>div',b),{opacity:0,y:36,clipPath:'inset(0 0 100% 0)'},{opacity:1,y:0,clipPath:'inset(0 0 0% 0)',duration:1,ease:'power3.out',stagger:.12,clearProps:'clipPath',scrollTrigger:{trigger:b,start:'top 88%'}}));
+  $$('.bfacts',root).forEach(b=>gsap.fromTo($$(':scope>div',b),{opacity:0,y:b.classList.contains('bline')?-36:36,clipPath:'inset(0 0 100% 0)'},{opacity:1,y:0,clipPath:'inset(0 0 0% 0)',duration:1,ease:'power3.out',stagger:.12,clearProps:'clipPath',scrollTrigger:{trigger:b,start:'top 88%'}}));
   $$('.bkw',root).forEach(W=>{const D=$$(':scope>div',W);gsap.from(D,{opacity:0,y:24,duration:.9,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:W,start:'top 85%'}});
     const li=$('.bkl i',W);if(li)gsap.fromTo(li,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:W,start:'top 80%',end:'bottom 45%',scrub:true,onUpdate:s=>D.forEach((x,i)=>x.classList.toggle('on',s.progress>=i/(D.length-1)-.02))}})});
   $$('.bproj',root).filter(u=>!u.closest('.xtp')).forEach(u=>gsap.from($$(':scope>li',u),{x:-40,opacity:0,duration:.9,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:u,start:'top 85%'}}));

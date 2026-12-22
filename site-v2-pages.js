@@ -86,8 +86,8 @@ const goY=y=>{window.lenis?window.lenis.scrollTo(y,{duration:1.2}):scrollTo({top
   $('.ayx',S).addEventListener('click',()=>{const[top,len]=geo();goY(top+len+innerHeight)});
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setK(0);upd()}}
 /* « Un siècle d'expérience » : le chiffre roule au survol des mots */
-{const A=$('.avd');if(A){const box=$('.avn-n',A),ws=$$('.vdp-w span',A),SY=[' ','0','1','2','3','4','5','6','7','8','9','+'];let ds=[];
-  const mk=n=>{while(ds.length<n){const d=document.createElement('span');d.className='avn-d';d.innerHTML='<span>'+SY.map(c=>`<i${c==='+'?' class="pl"':''}>${c}</i>`).join('')+'</span>';box.appendChild(d);ds.push(d)}};
+{const A=$('.avd');if(A){const box=$('.avn-n',A),ws=$$('.vdp-w span',A),SY=[' ','0','1','2','3','4','5','6','7','8','9','+','>'];let ds=[];
+  const mk=n=>{while(ds.length<n){const d=document.createElement('span');d.className='avn-d';d.innerHTML='<span>'+SY.map(c=>`<i${c==='+'||c==='>'?' class="pl"':''}>${c==='>'?'&gt;':c}</i>`).join('')+'</span>';box.appendChild(d);ds.push(d)}};
   const show=str=>{mk(Math.max(ds.length,str.length));const pad=ds.length-str.length;ds.forEach((d,i)=>{const c=i<pad?' ':str[i-pad];let idx=SY.indexOf(c);if(idx<0)idx=0;d.style.display=i<pad?'none':'';d.firstElementChild.style.transform=`translateY(${-idx}em)`})};
   ws.forEach(w=>{const f=()=>show(w.dataset.n||'');w.addEventListener('mouseenter',f);w.addEventListener('click',f)});show(ws[0].dataset.n)}}
 /* fondateurs : « Parcours » ouvre le panneau, un seul à la fois */

@@ -86,8 +86,8 @@ const goY=y=>{window.lenis?window.lenis.scrollTo(y,{duration:1.2}):scrollTo({top
   $('.ayx',S).addEventListener('click',()=>{const[top,len]=geo();goY(top+len+innerHeight)});
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setK(0);upd()}}
 /* « Un siècle d'expérience » : le chiffre roule au survol des mots */
-{const A=$('.avd');if(A){const box=$('.avn-n',A),ws=$$('.vdp-w span',A),SY=[' ','0','1','2','3','4','5','6','7','8','9','+','>'];let ds=[];
-  const mk=n=>{while(ds.length<n){const d=document.createElement('span');d.className='avn-d';d.innerHTML='<span>'+SY.map(c=>`<i${c==='+'||c==='>'?' class="pl"':''}>${c==='>'?'&gt;':c}</i>`).join('')+'</span>';box.appendChild(d);ds.push(d)}};
+{const A=$('.avd');if(A){const box=$('.avn-n',A),ws=$$('.vdp-w span',A),SY=[' ','0','1','2','3','4','5','6','7','8','9','+'];let ds=[];
+  const mk=n=>{while(ds.length<n){const d=document.createElement('span');d.className='avn-d';d.innerHTML='<span>'+SY.map(c=>`<i${c==='+'?' class="pl"':''}>${c}</i>`).join('')+'</span>';box.appendChild(d);ds.push(d)}};
   const show=str=>{mk(Math.max(ds.length,str.length));const pad=ds.length-str.length;ds.forEach((d,i)=>{const c=i<pad?' ':str[i-pad];let idx=SY.indexOf(c);if(idx<0)idx=0;d.style.display=i<pad?'none':'';d.firstElementChild.style.transform=`translateY(${-idx}em)`})};
   ws.forEach(w=>{const f=()=>show(w.dataset.n||'');w.addEventListener('mouseenter',f);w.addEventListener('click',f)});show(ws[0].dataset.n)}}
 /* fondateurs : « Parcours » ouvre le panneau, un seul à la fois */
@@ -103,11 +103,11 @@ const goY=y=>{window.lenis?window.lenis.scrollTo(y,{duration:1.2}):scrollTo({top
   const T=CC.map(c=>{const e=document.createElement('span');e.className='aww-l';e.textContent=DN?DN.of(c):c;st.appendChild(e);return e});
   let vis=false,a=0,lt=0;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(W);
   const words=()=>{const r=W.getBoundingClientRect(),len=W.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,len))),q=Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight));
-    const rise=(1-Math.min(1,q*1.15))*100,sp=innerWidth>760?Math.min(1,Math.max(0,p-.05)/.6):1;const dx=(1-Math.min(1,sp))*14;const op=Math.min(1,.2+sp*1.2).toFixed(2);w1.style.transform=`translate(${-dx}vw,${rise}%)`;w2.style.transform=`translate(${dx}vw,${rise}%)`;w1.style.opacity=w2.style.opacity=op};
+    const rise=(1-Math.min(1,q*1.15))*100,sp=innerWidth>760?Math.min(1,Math.max(0,p-.05)/.6):1;const dx=(1-Math.min(1,sp))*14;w1.style.transform=`translate(${dx}vw,${rise}%)`;w2.style.transform=`translate(${-dx}vw,${rise}%)`};
   const loop=now=>{requestAnimationFrame(loop);if(!vis)return;words();if(RM&&lt)return;const dt=lt?Math.min(50,now-lt):16;lt=now;a+=dt*.00012;const W2=st.clientWidth/2,ca=Math.cos(a),sa=Math.sin(a),tl=.35,ct=Math.cos(tl),stl=Math.sin(tl);
     P.forEach((q,i)=>{let x=q[0]*ca+q[2]*sa,z=-q[0]*sa+q[2]*ca,y=q[1];const y2=y*ct-z*stl,z2=y*stl+z*ct,f=1/(1.9-z2*.5),X=x*f*100,Y=y2*f*62;
       L[i].setAttribute('x2',X.toFixed(1));L[i].setAttribute('y2',Y.toFixed(1));L[i].style.opacity=(.12+.45*(z2+1)/2).toFixed(2);
-      const e=T[i],o=z2>.4?Math.min(1,(z2-.4)*3):0;e.style.opacity=o.toFixed(2);if(o>0)e.style.transform=`translate(${(W2+X*W2/100).toFixed(1)}px,${(W2+Y*W2/100).toFixed(1)}px) translate(${X<0?'-100%':'0'},-50%) translate(${X<0?-6:6}px,0)`})};
+      const e=T[i],o=z2>.15?Math.min(1,(z2-.15)*2.2):0;e.style.opacity=o.toFixed(2);if(o>0)e.style.transform=`translate(${(W2+X*W2/100).toFixed(1)}px,${(W2+Y*W2/100).toFixed(1)}px) translate(${X<0?'-100%':'0'},-50%) translate(${X<0?-6:6}px,0)`})};
   requestAnimationFrame(loop)}}
 /* Marque blanche : « MyEOD » se brouille et devient « Votre marque », puis revient */
 {const t=$('.mbt');if(t){const A=t.dataset.a,B=t.dataset.b,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';let cur=A;

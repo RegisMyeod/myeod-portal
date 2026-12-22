@@ -31,18 +31,25 @@
   parent.postMessage({type:'myeod-opening-ready'},location.origin);return;
  }
  const opening=[...document.querySelectorAll('img[data-pick="hero"]')];
- /* About one visit in four opens on one of five aviation photographs (both languages show the same one). */
+ /* About one visit in four opens on one of the aviation photographs (both languages show the same one).
+    [file number, French text, English text, position, position on portrait screens] */
  const AVIATION=[
-  ['Jet régional et marquages au sol (Mozambique)','Regional jet and ground markings (Mozambique)'],
-  ['Embarquement dans un jet régional (Mozambique)','Boarding a regional jet (Mozambique)'],
-  ['Tableau de bord d’un avion léger de collection (France)','Instrument panel of a vintage light aircraft (France)'],
-  ['Étangs littoraux vus du ciel (France)','Coastal lagoons seen from the air (France)'],
-  ['Avion de travail aérien à basse altitude (France)','Aerial work aircraft flying low (France)','78% 30%']
+  [1,'Jet régional et marquages au sol (Mozambique)','Regional jet and ground markings (Mozambique)'],
+  [2,'Embarquement dans un jet régional (Mozambique)','Boarding a regional jet (Mozambique)'],
+  [3,'Tableau de bord d’un avion léger de collection (France)','Instrument panel of a vintage light aircraft (France)'],
+  [4,'Étangs littoraux vus du ciel (France)','Coastal lagoons seen from the air (France)'],
+  [6,'Gros-porteur vu depuis la porte d’embarquement (USA)','Wide-body airliner seen from the boarding gate (USA)','50% 45%','62% 45%'],
+  [7,'Tarmac en fin de journée (France)','Apron in the late-day light (France)','50% 55%','35% 55%'],
+  [8,'Hydravion bombardier d’eau en vol (USA)','Firefighting flying boat in flight (USA)','50% 45%','45% 45%'],
+  [9,'Patrouille d’avions avec fumigènes (USA)','Formation of aircraft trailing smoke (USA)','50% 0%','90% 0%']
  ];
  const aviation=Math.random()<0.25?Math.floor(Math.random()*AVIATION.length):-1;
- if(aviation>=0)for(const img of opening){const [fr,en,position]=AVIATION[aviation],base='assets/opening/aviation-'+(aviation+1);
-  img.dataset.agencyImage='aviation-'+(aviation+1);img.alt=img.closest('.lang')?.dataset.lang==='en'?en:fr;if(position)img.style.objectPosition=position;
-  img.fetchPriority='high';img.decoding='async';img.onload=()=>img.classList.add('ld');img.sizes='100vw';img.srcset=base+'-1280.jpg 1280w, '+base+'.jpg 2560w';img.src=base+'.jpg';}
+ if(aviation>=0){const [file,fr,en,position,portrait]=AVIATION[aviation],base='assets/opening/aviation-'+file,tall=matchMedia('(orientation: portrait)');
+  /* The photo covers a tall area: on upright screens its height, not the screen width, sets the size needed. */
+  const needed=Math.ceil(Math.max(innerWidth,Math.max(560,innerHeight*.92)*1.78))+'px';
+  for(const img of opening){img.dataset.agencyImage='aviation-'+file;img.alt=img.closest('.lang')?.dataset.lang==='en'?en:fr;
+   if(position){const place=()=>{img.style.objectPosition=tall.matches?portrait:position;};place();tall.addEventListener('change',place);}
+   img.fetchPriority='high';img.decoding='async';img.onload=()=>img.classList.add('ld');img.sizes=needed;img.srcset=base+'-1280.jpg 1280w, '+base+'.jpg 2560w';img.src=base+'.jpg';}}
  try{const r=await fetch(host+'/functions/v1/agency-opening?areas=all',{headers:{apikey:'sb_publishable_owbl6MuPlOfMYAOPMxQ8Hg_deQuxLWi'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Unavailable');const data=await r.json();for(const result of data.areas||[]){if(aviation>=0&&result.area==='0')continue;const area=registry.areas.find(a=>a.id===result.area);if(area)apply(area,result.photos);}if(!data.areas?.some(a=>a.area==='0'))throw Error('No opening');}
  catch(_){for(const img of opening)if(!img.dataset.agencyImage&&img.dataset.agencyFallback)img.src=img.dataset.agencyFallback;}
  finally{for(const section of document.querySelectorAll('.agency-universes'))section.dispatchEvent(new CustomEvent('myeod-universe-galleries-ready'));}

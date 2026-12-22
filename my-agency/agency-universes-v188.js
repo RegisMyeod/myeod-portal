@@ -45,6 +45,16 @@
     if (!UNIVERSES[select.value]) select.value = defaultUniverse;
     const galleries = {...UNIVERSES};
     let manuallyChosen = false, initialChoiceDone = false;
+    // The menu only offers the universes that have photographs.
+    const options = Array.from(select.options);
+    function listOptions(keep) {
+      const shown = options.filter(o => o.value === keep || galleries[o.value]?.images.length > 0);
+      if (shown.length === select.options.length && shown.every((o, i) => select.options[i] === o)) return;
+      const value = select.value;
+      select.replaceChildren(...shown);
+      if (shown.some(o => o.value === value)) select.value = value;
+    }
+    listOptions();
     let universe = galleries[select.value];
     const empty = document.createElement('p');empty.className='agency-universes-empty';empty.setAttribute('role','status');empty.hidden=true;box.append(empty);
     let queue = [], last = null, x = 0, prev = null, raf = 0;
@@ -153,7 +163,7 @@
         const file=files.find(f=>f.width>=1120)||files.at(-1);return file?[file.url,Math.max(1,Math.round(file.width/file.height*560))]:null;
       }).filter(Boolean);
       galleries[key]=images.length?{base:'',images}:UNIVERSES[key];
-      if(event.detail.preview)select.value=key;
+      if(event.detail.preview){listOptions(key);select.value=key;}else listOptions(select.value);
       if(select.value!==key)return;
       track.dataset.agencyArea=event.detail.area;universe=galleries[key];queue=[];past=[];pending=0;last=null;x=0;prev=null;
       track.replaceChildren();track.style.transform='translate3d(0,0,0)';fill();sync();

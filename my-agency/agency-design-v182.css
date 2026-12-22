@@ -169,3 +169,18 @@ html { text-size-adjust: 100%; }
 @media(prefers-reduced-motion:reduce){.agency-page *{scroll-behavior:auto!important}.agency-rot-word{transition:none}.agency-page .site-header .site-group .site-space-panel a{transition:none}}
 
 .agency-chapter-number{display:inline-block;min-width:1.8em;margin-right:8px;font-size:.68em;font-weight:400;opacity:.55;vertical-align:baseline}
+
+/* Domaines d'intervention : cinq rubriques */
+.agency-areas-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.agency-areas-grid > div { padding: 32px 18px !important; }
+.agency-areas-grid h3 { font-size: clamp(15px, 1.3vw, 17px) !important; }
+@media (max-width: 1099px) {
+  .agency-areas-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .agency-areas-grid > div { grid-column: span 2; }
+  .agency-areas-grid > div:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 699px) {
+  .agency-areas-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .agency-areas-grid > div, .agency-areas-grid > div:nth-child(n+4) { grid-column: auto; padding: 40px 28px !important; }
+  .agency-areas-grid h3 { font-size: 18px !important; }
+}

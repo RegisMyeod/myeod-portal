@@ -18,3 +18,9 @@
 @media(prefers-reduced-motion:reduce){.agency-universes-track{will-change:auto}.agency-page .agency-universes-track img{transition:none}}
 
 .agency-universes-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#bcb8b0;font:400 18px/1.5 MazzardH,sans-serif}.agency-universes-empty[hidden]{display:none}.agency-universes-pause:disabled{opacity:.5;cursor:default}
+.agency-universes-stage{position:relative}
+.agency-page .agency-universes .agency-universes-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;background:rgba(11,11,11,.72)}
+.agency-page .agency-universes .agency-universes-arrow:hover{background:#292620}
+.agency-page .agency-universes .agency-universes-arrow[hidden]{display:none}
+.agency-universes-arrow.is-prev{left:clamp(8px,1.6vw,24px)}
+.agency-universes-arrow.is-next{right:clamp(8px,1.6vw,24px)}

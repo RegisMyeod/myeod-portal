@@ -39,7 +39,7 @@
     const box = section.querySelector('.agency-universes-strip');
     const track = section.querySelector('.agency-universes-track');
     bindTouchColor(track);
-    const button = section.querySelector('button');
+    const button = section.querySelector('.agency-universes-pause');
     const select = section.querySelector('select');
     const defaultUniverse = 'boardsports';
     if (!UNIVERSES[select.value]) select.value = defaultUniverse;
@@ -48,6 +48,7 @@
     let universe = galleries[select.value];
     const empty = document.createElement('p');empty.className='agency-universes-empty';empty.setAttribute('role','status');empty.hidden=true;box.append(empty);
     let queue = [], last = null, x = 0, prev = null, raf = 0;
+    let past = [], pending = 0, stepRaf = 0, stepPrev = null;
     let inView = false, paused = reduced.matches;
     const gap = 4;
     const scale = () => box.clientHeight / 560;
@@ -62,40 +63,81 @@
       }
       const item = queue.pop(); last = item[0]; return item;
     }
+    const span = img => Number(img.dataset.width) * scale() + gap;
+    function make([file, originalWidth]) {
+      const img = new Image();
+      // My agency hides section images without .ld; these local images have their own loader.
+      img.className = 'ld';
+      img.alt = ''; img.decoding = 'async'; img.draggable = false;
+      img.width = originalWidth; img.height = 560; img.dataset.width = originalWidth; img.dataset.file = file;
+      img.style.width = (originalWidth * scale()) + 'px';
+      img.src = universe.base + file;
+      return img;
+    }
+    const itemOf = img => [img.dataset.file, Number(img.dataset.width)];
     function fill() {
       if (!universe.images.length || !box.clientWidth || !box.clientHeight) return;
-      let width = Array.from(track.children).reduce((sum, img) => sum + Number(img.dataset.width) * scale() + gap, 0) + x;
+      let width = Array.from(track.children).reduce((sum, img) => sum + span(img), 0) + x;
       while (width < box.clientWidth * 2 && track.children.length < 32) {
-        const [file, originalWidth] = next();
-        const img = new Image();
-        // My agency hides section images without .ld; these local images have their own loader.
-        img.className = 'ld';
-        img.alt = ''; img.decoding = 'async'; img.draggable = false;
-        img.width = originalWidth; img.height = 560; img.dataset.width = originalWidth;
-        img.style.width = (originalWidth * scale()) + 'px';
-        img.src = universe.base + file;
-        track.appendChild(img); width += originalWidth * scale() + gap;
+        const img = make(next());
+        track.appendChild(img); width += span(img);
       }
     }
+    // Moves the strip by d pixels: d < 0 goes forward, d > 0 goes back.
+    function shift(d) {
+      if (!universe.images.length || !box.clientWidth) return;
+      x += d;
+      while (x > 0) {
+        const img = make(past.pop() || next());
+        track.prepend(img); x -= span(img);
+      }
+      let first = track.firstElementChild;
+      while (first && -x >= span(first)) {
+        x += span(first); past.push(itemOf(first)); if (past.length > 300) past.shift();
+        first.remove(); first = track.firstElementChild;
+      }
+      let total = Array.from(track.children).reduce((sum, img) => sum + span(img), 0) + x;
+      let end = track.lastElementChild;
+      while (d > 0 && end && total - span(end) > box.clientWidth * 2) {
+        total -= span(end); queue.push(itemOf(end)); end.remove(); end = track.lastElementChild;
+      }
+      fill(); track.style.transform = `translate3d(${x}px,0,0)`;
+    }
+    function glide(t) {
+      const dt = stepPrev === null ? 16 : Math.min(t - stepPrev, 50); stepPrev = t;
+      const d = Math.abs(pending) < 1 ? pending : pending * (1 - Math.exp(-dt / 110));
+      pending -= d; shift(d);
+      if (pending) stepRaf = requestAnimationFrame(glide);
+      else { stepRaf = 0; stepPrev = null; }
+    }
+    function move(direction) {
+      const distance = direction * Math.max(240, box.clientWidth * 0.75);
+      if (reduced.matches) { shift(-distance); return; }
+      pending -= distance;
+      if (!stepRaf) stepRaf = requestAnimationFrame(glide);
+    }
+    const stage = document.createElement('div'); stage.className = 'agency-universes-stage';
+    box.before(stage); stage.append(box);
+    const arrows = [[-1, 'is-prev', 'M15 4 7 12l8 8', 'Photos précédentes', 'Previous photos'], [1, 'is-next', 'M9 4l8 8-8 8', 'Photos suivantes', 'Next photos']].map(([direction, side, path, fr, en]) => {
+      const arrow = document.createElement('button');
+      arrow.type = 'button'; arrow.className = 'agency-universes-arrow ' + side;
+      arrow.setAttribute('aria-label', section.dataset.universeLang === 'en' ? en : fr);
+      arrow.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${path}"/></svg>`;
+      arrow.addEventListener('click', () => move(direction));
+      stage.append(arrow); return arrow;
+    });
     function canPlay() { return universe.images.length > 0 && !paused && inView && !document.hidden && box.clientWidth > 0; }
     function frame(t) {
       raf = 0;
       if (!canPlay()) { prev = null; return; }
-      if (prev !== null) {
-        x -= Math.min(t - prev, 100) / 1000 * Number(box.dataset.speed) * scale();
-        let first = track.firstElementChild;
-        while (first && -x >= Number(first.dataset.width) * scale() + gap) {
-          x += Number(first.dataset.width) * scale() + gap;
-          first.remove(); first = track.firstElementChild;
-        }
-        fill(); track.style.transform = `translate3d(${x}px,0,0)`;
-      }
+      if (prev !== null) shift(-(Math.min(t - prev, 100) / 1000 * Number(box.dataset.speed) * scale()));
       prev = t; raf = requestAnimationFrame(frame);
     }
     function sync() {
       // Display the default sequence even when paused or waiting for intersection.
       fill();
       empty.hidden=universe.images.length>0;button.disabled=!universe.images.length;
+      for (const arrow of arrows) arrow.hidden=!universe.images.length;
       const label=select.selectedOptions[0]?.textContent||select.value;box.setAttribute('aria-label',label+' — My agency');box.dataset.universe=select.value;track.dataset.universe=select.value;
       empty.textContent=section.dataset.universeLang==='en'?'The '+label+' gallery is being prepared.':'Le bandeau '+label+' est en préparation.';
       button.textContent = paused ? button.dataset.resume : button.dataset.pause;
@@ -113,7 +155,7 @@
       galleries[key]=images.length?{base:'',images}:UNIVERSES[key];
       if(event.detail.preview)select.value=key;
       if(select.value!==key)return;
-      track.dataset.agencyArea=event.detail.area;universe=galleries[key];queue=[];last=null;x=0;prev=null;
+      track.dataset.agencyArea=event.detail.area;universe=galleries[key];queue=[];past=[];pending=0;last=null;x=0;prev=null;
       track.replaceChildren();track.style.transform='translate3d(0,0,0)';fill();sync();
     });
     section.addEventListener('myeod-universe-galleries-ready',()=>{
@@ -122,13 +164,13 @@
       const available=Object.keys(galleries).filter(key=>galleries[key].images.length>0);
       if(!available.length)return;
       select.value=available[Math.floor(openingDraw*available.length)];
-      delete track.dataset.agencyArea;universe=galleries[select.value];queue=[];last=null;x=0;prev=null;
+      delete track.dataset.agencyArea;universe=galleries[select.value];queue=[];past=[];pending=0;last=null;x=0;prev=null;
       track.replaceChildren();track.style.transform='translate3d(0,0,0)';sync();
     });
     select.addEventListener('change', () => {
       manuallyChosen=true;
       if (!galleries[select.value]) return;
-      delete track.dataset.agencyArea;universe = galleries[select.value]; queue = []; last = null; x = 0;
+      delete track.dataset.agencyArea;universe = galleries[select.value]; queue = []; past = []; pending = 0; last = null; x = 0;
       paused = reduced.matches;
       track.replaceChildren(); track.style.transform = 'translate3d(0,0,0)'; fill(); sync();
     });

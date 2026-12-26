@@ -38,7 +38,7 @@ const PL=$$('.bqp>div',R);
 /* en-tête : les mots s'allument un par un quand le carré avance */
 {const h=$('.bqh h1'),q=$('.bsqr');$$('.r1,.r2',h).forEach(r=>r.innerHTML=r.textContent.trim().split(/\s+/).map(w=>`<span class="m">${w}</span>`).join(' '));const W=$$('.m',h);
  const lit=p=>W.forEach((w,i)=>w.classList.toggle('on',p>=(i+.35)/W.length||i===0)),at=()=>lit((+q.getAttribute('x')+9-230)/1140);
- if(reduced||matchMedia('(hover:none)').matches){lit(0);let i=0;const go=()=>{const t=setInterval(()=>{lit(++i/W.length);if(i>=W.length){clearInterval(t);new MutationObserver(at).observe(q,{attributes:true,attributeFilter:['x']})}},220)};reduced?lit(1):setTimeout(go,4600)}
+ if(reduced||matchMedia('(hover:none)').matches){lit(0);let i=0;const go=()=>{const t=setInterval(()=>{lit(++i/W.length);if(i>=W.length){clearInterval(t);new MutationObserver(at).observe(q,{attributes:true,attributeFilter:['x']})}},220)};reduced?lit(1):setTimeout(go,document.documentElement.classList.contains('vu')?3000:4600)}
  else{at();new MutationObserver(at).observe(q,{attributes:true,attributeFilter:['x']})}}
 const sq=$('.sq',sp),mk=$$('.mk',sp);
 if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined'||reduced){sq.style.display='none';return}

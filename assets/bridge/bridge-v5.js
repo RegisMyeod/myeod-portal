@@ -9,6 +9,12 @@ const go=y=>{if(window.lenis&&window.lenis.scrollTo)window.lenis.scrollTo(y,{dur
 R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();e.stopPropagation();
   const ty=t.getBoundingClientRect().top+scrollY;go(ty-(ty>scrollY+5||!hd?0:hd.offsetHeight)+1);history.replaceState(null,'',a.getAttribute('href'))},true);
 const PL=$$('.bqp>div',R);
+/* experts : volet de trois photos ; la souris choisit la photo selon le tiers où elle se trouve, le doigt en touchant */
+if($('.vol',R)){const V=$('.vol',R),B=$$('button',V);let k=-1;const set=n=>{if(n===k)return;k=n;V.classList.toggle('ouv',n>=0);B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)})};
+ new ResizeObserver(()=>V.style.setProperty('--W',V.clientWidth+'px')).observe(V);
+ V.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=V.getBoundingClientRect();set(Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3))))});
+ V.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(-1)});let pt='';V.addEventListener('pointerdown',e=>pt=e.pointerType);
+ B.forEach((b,i)=>{b.addEventListener('click',()=>{if(pt==='mouse')return;set(k===i?-1:i);pt=''});b.addEventListener('blur',()=>{if(k===i&&!V.matches(':hover'))set(-1)})})}
 /* un métier survolé s'allume */
 {const S=$('.bqs-c'),F=$$('.fl',S),N=$$('.nd',S),L=$$('.lh',S),V=$$('.lv',S),NS='http://www.w3.org/2000/svg';
  const on=k=>{S.classList.toggle('hv',k>=0);[F,N,L,V].forEach(A=>A.forEach((e,i)=>e.classList.toggle('on',i%7===k)));$$('.fx rect',S).forEach((e,i)=>e.classList.toggle('on',Math.floor(i/4)===k))};

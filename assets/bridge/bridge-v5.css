@@ -65,17 +65,17 @@
 #coeur .bqf{position:relative}.tro{max-width:655px;margin-inline:auto}.tro text{font-size:24px;font-weight:600;letter-spacing:-.01em}.tro .tri-p text{paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}.tro .tri-p text.tri-q-tx,.tro .tri-q text{font-size:27px;fill:#fff;stroke:none}
 .tro .fa{fill:#fff;stroke:var(--ink);stroke-width:1;transition:stroke .4s,fill .4s}.tro .on .fa{stroke:var(--gold);stroke-width:1.6}
 .tro .tri-q path{fill:var(--gold);stroke:none}
-.tro.go .tri-mem{animation:triMem 10.1s cubic-bezier(.45,0,.2,1) infinite both}.tro.go .tri-mes{animation:triMes 10.1s cubic-bezier(.45,0,.2,1) infinite both}.tro.go .tri-vis{animation:triVis 10.1s cubic-bezier(.45,0,.2,1) infinite both}.tro.go .tri-q{animation:triQ 10.1s ease-in-out infinite both}.tro.go .tri-ring{animation:triOrb 10.1s linear infinite;transform-origin:360px 408px}.tro .tri-ring path{fill:none;stroke:var(--gold);stroke-width:1.6}.tro .tri-ring rect{fill:var(--gold)}.tro.pause *{animation-play-state:paused!important}
+.tro.go .tri-mem{animation:triMem 10.1s cubic-bezier(.45,0,.2,1) infinite both}.tro.go .tri-mes{animation:triMes 10.1s cubic-bezier(.45,0,.2,1) infinite both}.tro.go .tri-vis{animation:triVis 10.1s cubic-bezier(.45,0,.2,1) infinite both}.tro.go .tri-q{animation:triQ 10.1s ease-in-out infinite both}.tro.go .tri-ring{animation:triOrb 10.1s linear infinite;transform-origin:360px 408px}.tro .tri-ring path{fill:none;stroke:var(--gold);stroke-width:1.6}.tro .tri-ring rect{fill:var(--gold)}.tro .cad{fill:none;stroke:#93938f;stroke-width:1}.tro.pause *{animation-play-state:paused!important}
 @keyframes triMem{0%,100%{transform:translate(0,-15px);opacity:.64}18%,86%{transform:none;opacity:1}}@keyframes triMes{0%,12%,100%{transform:translate(-23px,13px);opacity:.48}32%,86%{transform:none;opacity:1}}@keyframes triVis{0%,22%,100%{transform:translate(23px,13px);opacity:.48}43%,86%{transform:none;opacity:1}}@keyframes triQ{0%,43%,100%{opacity:.15}55%,86%{opacity:1}}@keyframes triOrb{to{transform:rotate(360deg)}}
 .tro .p0{fill:var(--ink);opacity:.34}.tro .p1{fill:var(--ink);opacity:.85}.tro .p2{fill:var(--gold)}
 
 .bqp dd a{border-bottom:0}
 #enjeu .cst{margin:20px 0 0;font-size:15px;color:#8a8a8a}
 /* experts : volet de trois photos verticales, celle que l'on vise prend toute la place */
-.bqx .vol{display:flex;gap:8px;background:none;transition:gap .9s var(--ease);touch-action:pan-y}
+.bqx .vol{container-type:inline-size;display:flex;gap:8px;background:none;transition:gap .9s var(--ease);touch-action:pan-y}
 .vol button{position:relative;flex:1 1 0;min-width:0;height:auto;align-self:stretch;overflow:hidden;padding:0;border:0;background:#1a1a1a;cursor:pointer;transition:flex-grow .9s var(--ease)}
-.bqx .bqi-f.vol img{inset:0 auto 0 50%;width:var(--W,620px);max-width:none;height:100%;object-fit:cover;object-position:50% 50%;transform:translateX(calc(var(--W,620px)*var(--f)*-1));transition:transform .9s var(--ease)}
-.vol.ouv{gap:0}.vol.ouv button{flex-grow:.0001}.vol.ouv button.on{flex-grow:1}.bqx .bqi-f.vol button.on img{transform:translateX(calc(var(--W,620px)*-.5))}
+.bqx .bqi-f.vol img{inset:0 auto 0 50%;width:100cqw;max-width:none;height:100%;object-fit:cover;object-position:50% 50%;transform:translateX(calc(100cqw*var(--f)*-1));transition:transform .9s var(--ease)}
+.vol.ouv{gap:0}.vol.ouv button{flex-grow:.0001}.vol.ouv button.on{flex-grow:1}.bqx .bqi-f.vol button.on img{transform:translateX(calc(100cqw*-.5))}
 .vol button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.bqx .vol,.vol button,.bqx .bqi-f.vol img{transition:none}}
 /* en-tête : une ligne, les mots s'allument de gauche à droite avec le carré */

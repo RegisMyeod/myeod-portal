@@ -11,7 +11,6 @@ R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)re
 const PL=$$('.bqp>div',R);
 /* experts : volet de trois photos ; la souris choisit la photo selon le tiers où elle se trouve, le doigt en touchant */
 if($('.vol',R)){const V=$('.vol',R),B=$$('button',V);let k=-1;const set=n=>{if(n===k)return;k=n;V.classList.toggle('ouv',n>=0);B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)})};
- new ResizeObserver(()=>V.style.setProperty('--W',V.clientWidth+'px')).observe(V);
  V.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=V.getBoundingClientRect();set(Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3))))});
  V.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(-1)});let pt='';V.addEventListener('pointerdown',e=>pt=e.pointerType);
  B.forEach((b,i)=>{b.addEventListener('click',()=>{if(pt==='mouse')return;set(k===i?-1:i);pt=''});b.addEventListener('blur',()=>{if(k===i&&!V.matches(':hover'))set(-1)})})}

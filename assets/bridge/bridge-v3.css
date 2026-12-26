@@ -33,9 +33,9 @@
 /* ouverture : mot-symbole, pont dessiné, promesse */
 #v-bridge section.bm-hero{background:#0c0c0c;color:#f5f5f5;min-height:100vh;min-height:100svh;height:auto;display:grid;place-items:center;overflow:hidden;padding:calc(var(--bm-hd,96px) + 24px) 0 62px}
 .bm-hero-in{width:min(1110px,calc(100% - 88px));text-align:center}
-#v-bridge .bm p.bm-word{display:inline-block;font-size:clamp(72px,10.2vw,132px);font-weight:700;line-height:.98;letter-spacing:-.06em;margin-left:-.05em;color:#f5f5f5}
+#v-bridge .bm p.bm-word{display:inline-block;font-size:var(--h2);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:#f5f5f5}
 .bm-word-i{position:relative;display:inline-block}
-.bm-word-i::before{content:"";position:absolute;background:var(--bm-or);width:.135em;height:.135em;left:50%;margin-left:-.0675em;top:.12em}
+.bm-word-i::before{content:"";position:absolute;background:var(--bm-or);width:.126em;height:.126em;left:calc(50% + .0085em);margin-left:-.063em;top:.08em}
 .bm-draw{width:100%;margin:clamp(34px,4.7vw,68px) 0 0}.bm-draw svg{width:100%;height:auto}
 .bm-strokes{clip-path:inset(0 100% 0 0);animation:bmDraw 3s cubic-bezier(.27,.58,.35,1) .4s forwards}
 @keyframes bmDraw{to{clip-path:inset(0 0 0 0)}}
@@ -168,7 +168,7 @@
 
 @media(max-width:1150px){.bm-split{gap:42px}.bm-exp-img{min-height:420px}}
 @media(max-width:900px){
- .bm-hero-in{width:calc(100% - 40px)}#v-bridge .bm p.bm-word{font-size:clamp(76px,13vw,115px)}.bm-draw{margin:40px 0 0}.bm-promise{padding:30px 0 0}
+ .bm-hero-in{width:calc(100% - 40px)}.bm-draw{margin:40px 0 0}.bm-promise{padding:30px 0 0}
  .bm-snav-in{justify-content:flex-start;padding:0 13px;gap:3px}.bm-snav a{padding:13px 11px;font-size:13px}
  .bm-sec{padding-block:75px}.bm-k{margin-bottom:15px!important}
  .bm-split{grid-template-columns:1fr;gap:18px;align-items:start}.bm-head{padding-bottom:30px}.bm-split>p{max-width:720px}
@@ -182,7 +182,7 @@
 }
 @media(max-width:680px){.bm-disc{display:block;color:#b9b9b9;font-size:14px;line-height:1.55;padding:13px 0 0}}
 @media(max-width:560px){
- .bm-hero-in{width:calc(100% - 28px)}#v-bridge .bm p.bm-word{font-size:clamp(65px,15.2vw,90px)}.bm-draw{margin:32px 0 0}
+ .bm-hero-in{width:calc(100% - 28px)}.bm-draw{margin:32px 0 0}
  #v-bridge .bm-promise h1{font-size:clamp(28px,7vw,37px)}.bm-actions{gap:9px;margin-top:24px}
  .bm-btn{padding:11px 15px;font-size:14px;min-height:46px}.bm-dur{padding-left:8px;font-size:12px}
  .bm-sec{padding-block:54px}.bm-head{padding-bottom:22px}

@@ -46,8 +46,9 @@ const TF=$('.bm-tri',R);if(TF){const c=$('.bm-ctl',TF);let up=false;
 if(nav){const L=$$('a',nav),S=L.map(a=>$(a.getAttribute('href'))).filter(Boolean);
   const off=()=>(parseFloat(getComputedStyle(R).getPropertyValue('--bm-nav-top'))||0)+nav.offsetHeight+8;
   const upd=()=>{let k=-1;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=off()+60)k=i});L.forEach((a,i)=>{const o=i===k;a.classList.toggle('on',o);o?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current');if(o&&nav.firstElementChild.scrollWidth>nav.firstElementChild.clientWidth){const p=nav.firstElementChild;p.scrollLeft+=(a.offsetLeft-p.scrollLeft)-(p.clientWidth-a.offsetWidth)/2}})};
-  addEventListener('scroll',upd,{passive:true});upd();
-  R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();e.stopPropagation();
-    const ty=t.getBoundingClientRect().top+scrollY,down=ty>scrollY+5,y=ty-nav.offsetHeight-(down||!hd?0:hd.offsetHeight)+1;
-    if(window.lenis&&window.lenis.scrollTo)window.lenis.scrollTo(y,{duration:1.1});else scrollTo({top:y,behavior:reduced?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))},true)}
+  addEventListener('scroll',upd,{passive:true});upd()}
+/* défilement fluide des liens internes (avec ou sans barre de page) */
+R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();e.stopPropagation();
+    const ty=t.getBoundingClientRect().top+scrollY,down=ty>scrollY+5,y=ty-(nav?nav.offsetHeight:0)-(down||!hd?0:hd.offsetHeight)+1;
+    if(window.lenis&&window.lenis.scrollTo)window.lenis.scrollTo(y,{duration:1.1});else scrollTo({top:y,behavior:reduced?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))},true);
 })();

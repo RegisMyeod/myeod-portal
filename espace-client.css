@@ -20,9 +20,7 @@ html.co select,html.co input[type=file],html.co textarea{max-width:100%;border:0
 #documents th{padding:0 24px 12px 0;text-align:left;font-size:14px;font-weight:500;color:var(--g6);border-bottom:1px solid #cfcfcd}
 #documents td{padding:20px 24px 20px 0;font-size:17px;line-height:1.4;vertical-align:middle;border-bottom:1px solid #cfcfcd;overflow-wrap:anywhere}#documents td:first-child{font-weight:600}
 #documents th:last-child,#documents td:last-child{padding-right:0;width:1%;white-space:nowrap}
-#documents button,#upload-send,#cleanup-panel button{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 20px;margin:4px 8px 4px 0;background:var(--ink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-#documents button::after,#upload-send::after,#cleanup-panel button::after{content:"";width:9px;height:9px;flex:none;background:var(--gold);transition:transform .5s var(--ease)}#documents button:hover::after,#upload-send:hover::after{transform:rotate(90deg)}
-#documents button:disabled,#upload-send:disabled{opacity:.55;cursor:default}
+#documents button,#cleanup-panel button{margin:4px 8px 4px 0}
 #upload-area,#project-members-panel{margin-top:clamp(64px,7vw,110px);max-width:640px}
 #upload-area h2,#project-members-panel h2{margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--ink);font-size:clamp(26px,2.2vw,34px);font-weight:600;letter-spacing:-.02em}#upload-area select,#upload-area textarea{width:100%}
 .access-journal{margin-top:clamp(56px,6vw,90px);font-size:14px;color:var(--g6)}.access-journal summary{cursor:pointer;min-height:44px;padding:11px 0}.access-journal pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}

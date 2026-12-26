@@ -1,0 +1,34 @@
+/* Espace clients, une fois connecté : même charte que la page de connexion (27/12/2026).
+   S'applique quand la classe « co » est posée sur html par espace-login.js. */
+.cor main>details{display:none!important}
+html.co .cor main>details{display:block!important}
+html.co #workspace,html.co #session-actions{display:block!important}
+html.co .nvt .cxhd2{padding-bottom:clamp(40px,4.5vw,72px)}
+html.co .cor{display:block;padding-top:clamp(48px,5vw,80px)}html.co .cor main{max-width:none}
+/* barre de session */
+html.co #session-actions{display:flex!important;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,2.4vw,36px);margin:0 var(--gut);padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid #cfcfcd}
+.portal-session-identity{display:flex;flex-direction:column;gap:2px;margin-right:auto;overflow-wrap:anywhere}
+#identity{font-size:clamp(19px,1.5vw,22px);font-weight:600;line-height:1.25}#connected-role,#connected-position,#context-notice{font-size:15px;color:var(--g6)}#context-notice{color:var(--ink);font-weight:500}
+#session-actions button,#portal-tools a{padding:10px 0;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:color .3s;border-bottom:1px solid currentColor;padding-bottom:3px}
+#session-actions button:hover,#portal-tools a:hover{color:var(--gold)}#session-actions button:disabled{opacity:.5;cursor:default}
+#portal-tools{gap:18px!important;font-size:15px}#portal-tools span{color:var(--g6)}
+#access-context-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;order:9;flex:1 0 100%;font-size:15px}#access-context-controls label{color:var(--g6)}
+html.co select,html.co input[type=file],html.co textarea{max-width:100%;border:0;border-bottom:1px solid #8a8a8a;border-radius:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:8px 0}
+/* documents */
+#projects{margin:0 0 clamp(28px,3vw,44px);font-size:18px;color:var(--g6)}
+#documents table{width:100%;border-collapse:collapse}
+#documents th{padding:0 24px 12px 0;text-align:left;font-size:14px;font-weight:500;color:var(--g6);border-bottom:1px solid #cfcfcd}
+#documents td{padding:20px 24px 20px 0;font-size:17px;line-height:1.4;vertical-align:middle;border-bottom:1px solid #cfcfcd;overflow-wrap:anywhere}#documents td:first-child{font-weight:600}
+#documents th:last-child,#documents td:last-child{padding-right:0;width:1%;white-space:nowrap}
+#documents button,#upload-send,#cleanup-panel button{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 20px;margin:4px 8px 4px 0;background:var(--ink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#documents button::after,#upload-send::after,#cleanup-panel button::after{content:"";width:9px;height:9px;flex:none;background:var(--gold);transition:transform .5s var(--ease)}#documents button:hover::after,#upload-send:hover::after{transform:rotate(90deg)}
+#documents button:disabled,#upload-send:disabled{opacity:.55;cursor:default}
+#upload-area,#project-members-panel{margin-top:clamp(64px,7vw,110px);max-width:640px}
+#upload-area h2,#project-members-panel h2{margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--ink);font-size:clamp(26px,2.2vw,34px);font-weight:600;letter-spacing:-.02em}#upload-area select,#upload-area textarea{width:100%}
+.access-journal{margin-top:clamp(56px,6vw,90px);font-size:14px;color:var(--g6)}.access-journal summary{cursor:pointer;min-height:44px;padding:11px 0}.access-journal pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+html.co dialog{max-width:min(560px,92vw);border:0;padding:32px;background:var(--g1);color:var(--ink)}
+@media(max-width:760px){
+ html.co #session-actions{gap:12px 22px}.portal-session-identity{flex:1 0 100%}#portal-tools{flex:1 0 100%}
+ #documents tr:has(>th){display:none}#documents thead{display:block}#documents table{display:block;border-top:1px solid #cfcfcd}
+ #documents tr{display:block;padding:20px 0;border-bottom:1px solid #cfcfcd}#documents td,#documents td:last-child{display:block;width:auto;padding:0 0 6px;border:0;font-size:16px;white-space:normal}#documents td:nth-child(2),#documents td:nth-child(3){color:var(--g6);font-size:15px}#documents td:last-child{padding-top:10px}
+}

@@ -107,7 +107,7 @@ function slider(){const W=$('.cwrap'),T=$('.comp'),CP=$('.cnav .larr button:firs
 slider();
 
 /* ---------- Sans GSAP ou mouvement réduit : page statique ---------- */
-const pre=$('#pre');
+const pre=document.documentElement.classList.contains('vu')?null:$('#pre');
 if(!hasG||RM){if(pre)pre.style.display='none';if(window.MYEOD_STATIC)window.MYEOD_STATIC({root,VIEW,$,$$});return}
 
 /* ---------- Animations (GSAP) ---------- */

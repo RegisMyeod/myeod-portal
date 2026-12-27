@@ -101,6 +101,6 @@
 @media(max-width:760px){.bq .bxh{touch-action:pan-y}.bq .bsqr{stroke:var(--gold);stroke-width:24}.bq .bxd.bqh{margin-top:44px}}
 /* téléphone : titre à la taille de celui de Visual Intelligence */
 @media(max-width:760px){.bq .bxn{font-size:clamp(44px,5vw,88px);letter-spacing:-.04em;line-height:1;padding:.06em .1em .1em}}
-/* pas de trait orange sous le pont */
-.bq .bxs .odk{display:none}
+/* aucun trait sous le pont */
+.bq .bxs .odk,.bq .bxs .dck{display:none}
 @media(max-width:760px){.bqi::before{top:.055em}}

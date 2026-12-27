@@ -152,11 +152,11 @@ window.MYEOD_PAGE=({gsap,ScrollTrigger,E,d,root,VIEW,mouse})=>{
     /* nuage de compétences */
     const cloud=$('#cloud');if(cloud){const KW=[...new Set($$('#domains .tags span').map(s=>s.textContent.trim()))];let els=[];
       const build=()=>{const n=innerWidth<700?28:Math.min(52,KW.length);cloud.innerHTML=KW.slice(0,n).map(k=>`<span>${k}</span>`).join('');const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdh'))||92,av=(innerHeight-hh)/2-60;
-        els=$$('span',cloud).map((el,i)=>{const a=i/n*Math.PI*2*3.1+Math.random()*.4,rx=innerWidth*(.2+Math.random()*.26),ry=av*(.45+Math.random()*.55),z=Math.random();el.style.fontSize=(10+z*11)+'px';const op=+(.25+z*.75).toFixed(2);el.style.opacity=op;return{el,x:Math.cos(a)*rx,y:Math.sin(a)*ry,z,op,p:0,dx:0,dy:0,s:.3,mx:innerWidth*.47,my:av+10}});
+        els=$$('span',cloud).map((el,i)=>{const a=i/n*Math.PI*2*3.1+Math.random()*.4,rx=innerWidth*(.2+Math.random()*.26),ry=av*(.45+Math.random()*.55),z=Math.random();el.style.fontSize=((10+z*11)*(innerWidth<761?.8:1))+'px';const op=+(.25+z*.75).toFixed(2);el.style.opacity=op;return{el,x:Math.cos(a)*rx,y:Math.sin(a)*ry,z,op,p:0,dx:0,dy:0,s:.3,mx:innerWidth*(innerWidth<761?.455:.47),my:av+10}});
         els.forEach(k=>{k.w=k.el.offsetWidth/2+10;k.h=k.el.offsetHeight/2+4});
-        for(let it=0;it<120;it++){let moved=false;for(let i=0;i<els.length;i++)for(let j=i+1;j<els.length;j++){const A=els[i],B=els[j],ox=A.w+B.w-Math.abs(A.x-B.x),oy=A.h+B.h-Math.abs(A.y-B.y);if(ox>0&&oy>0){moved=true;if(oy<ox){const q=(oy/2+.5)*Math.sign(A.y-B.y||1);A.y+=q;B.y-=q}else{const q=(ox/2+.5)*Math.sign(A.x-B.x||1);A.x+=q;B.x-=q}}}
-          for(const k of els){k.x=Math.max(-k.mx+k.w,Math.min(k.mx-k.w,k.x));k.y=Math.max(-k.my,Math.min(k.my,k.y));if(Math.abs(k.x)<200+k.w&&Math.abs(k.y)<95+k.h){const sx=(200+k.w-Math.abs(k.x)),sy=(95+k.h-Math.abs(k.y));if(sy<sx)k.y+=sy*Math.sign(k.y||1);else k.x+=sx*Math.sign(k.x||1)}}if(!moved)break}
-        els.forEach((k,i)=>{gsap.fromTo(k.el,{opacity:0},{opacity:k.op,duration:1.4,ease:'expo.out',delay:d+.15+i*.012});gsap.to(k,{p:1,s:1,duration:1.8,ease:'expo.out',delay:d+.15+i*.012});gsap.to(k,{dx:(Math.random()-.5)*40,dy:(Math.random()-.5)*30,duration:4+Math.random()*4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:d+1.8})})};
+        const CW=Math.min(200,innerWidth*.3);for(let it=0;it<120;it++){let moved=false;for(let i=0;i<els.length;i++)for(let j=i+1;j<els.length;j++){const A=els[i],B=els[j],ox=A.w+B.w-Math.abs(A.x-B.x),oy=A.h+B.h-Math.abs(A.y-B.y);if(ox>0&&oy>0){moved=true;if(oy<ox){const q=(oy/2+.5)*Math.sign(A.y-B.y||1);A.y+=q;B.y-=q}else{const q=(ox/2+.5)*Math.sign(A.x-B.x||1);A.x+=q;B.x-=q}}}
+          for(const k of els){k.x=Math.max(-k.mx+k.w,Math.min(k.mx-k.w,k.x));k.y=Math.max(-k.my,Math.min(k.my,k.y));if(Math.abs(k.x)<CW+k.w&&Math.abs(k.y)<95+k.h){const sx=(CW+k.w-Math.abs(k.x)),sy=(95+k.h-Math.abs(k.y));if(sy<sx||Math.abs(k.x)+sx>k.mx-k.w)k.y+=sy*Math.sign(k.y||1);else k.x+=sx*Math.sign(k.x||1)}}if(!moved)break}
+        els.forEach(k=>{k.x=Math.max(-k.mx+k.w,Math.min(k.mx-k.w,k.x))});els.forEach((k,i)=>{gsap.fromTo(k.el,{opacity:0},{opacity:k.op,duration:1.4,ease:'expo.out',delay:d+.15+i*.012});gsap.to(k,{p:1,s:1,duration:1.8,ease:'expo.out',delay:d+.15+i*.012});gsap.to(k,{dx:(Math.random()-.5)*(innerWidth<761?14:40),dy:(Math.random()-.5)*(innerWidth<761?14:30),duration:4+Math.random()*4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:d+1.8})})};
       document.fonts.ready.then(build);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{d=0;build()},300)});
       gsap.ticker.add(()=>{const [mx,my]=mouse();for(const k of els){const x=(k.x+k.dx-mx*80*k.z)*k.p,y=(k.y+k.dy-my*60*k.z)*k.p;k.el.style.transform=`translate(calc(${x}px - 50%),calc(${y}px - 50%)) scale(${k.s})`}});
       gsap.from('.core',{scale:0,duration:1.2,ease:E,delay:d});
@@ -201,7 +201,10 @@ window.MYEOD_PAGE=({gsap,ScrollTrigger,E,d,root,VIEW,mouse})=>{
         .fromTo(sq,{opacity:0,scale:0,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.5,ease:'back.out(2)'});
       gsap.matchMedia().add('all',()=>{ScrollTrigger.create({trigger:S,start:'top top',end:'bottom top',pin:true,pinSpacing:false});
         gsap.to([$('.bxt',S),sv],{y:-40,scale:.96,opacity:.35,ease:'none',scrollTrigger:{trigger:S,start:'top top',end:'bottom top',scrub:true}})});
-      const qp=gsap.quickTo(bs,'p',{duration:.55,ease:'power3.out',onUpdate:bdraw});
+      const qp0=gsap.quickTo(bs,'p',{duration:.55,ease:'power3.out',onUpdate:bdraw});
+      /* téléphone : le carré traverse le pont une fois tout seul, puis il suit le doigt */
+      let auto=null;const qp=v=>{if(auto){auto.kill();auto=null;qp0(v,bs.p)}else qp0(v)};
+      if(matchMedia('(hover:none)').matches)new MutationObserver((_,o)=>{if(!sv.classList.contains('run'))return;o.disconnect();auto=gsap.to(bs,{p:1,duration:2.8,delay:.5,ease:'power1.inOut',onUpdate:bdraw})}).observe(sv,{attributes:true,attributeFilter:['class']});
       sv.addEventListener('mousemove',e=>{if(!sv.classList.contains('run'))return;const m=sv.getScreenCTM();if(!m)return;const x=(e.clientX-m.e)/m.a;qp(Math.max(0,Math.min(1,(x-PX[0])/(PX[6]-PX[0]))))});
       sv.addEventListener('mouseleave',()=>{if(sv.classList.contains('run'))qp(Math.round(bs.p*6)/6)})}
     if($('.bsx',root))gsap.from($('.bsx',root).children,{opacity:0,y:30,duration:.9,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:$('.bsx',root),start:'top 85%'}});

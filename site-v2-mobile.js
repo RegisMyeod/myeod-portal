@@ -61,6 +61,8 @@ setTimeout(()=>{const X=$('#v-explus .xtabs');if(!X)return;const tb=$$('.xtab',X
   const upd=(a,d)=>{const k=[...D.children],n=Math.ceil(k.length/P);if(!mq.matches){k.forEach(e=>e.style.display='');return}g=Math.max(0,Math.min(n-1,g));k.forEach((e,i)=>e.style.display=Math.floor(i/P)===g?'':'none');up.disabled=g===0;dn.disabled=g===n-1;$('.dcur',N).textContent=z(g);$('.dtot',N).textContent=z(n-1);if(a&&window.gsap)gsap.fromTo(k.slice(g*P,g*P+P),{opacity:0,y:d*24},{opacity:1,y:0,duration:.6,stagger:.07,ease:'power3.out'});if(window.ScrollTrigger)ScrollTrigger.refresh()};
   up.addEventListener('click',()=>{g--;upd(1,-1)});dn.addEventListener('click',()=>{g++;upd(1,1)});mq.addEventListener('change',()=>upd());upd()}}
 /* BRiDGE (téléphone) : le carré de l'en-tête suit le doigt sur le pont */
-{const sv=$('.bxs');if(sv){sv.addEventListener('touchmove',e=>{const r=sv.getBoundingClientRect(),x=(e.touches[0].clientX-r.left)/r.width;sv.dispatchEvent(new MouseEvent('mousemove',{clientX:e.touches[0].clientX,clientY:e.touches[0].clientY,bubbles:true}));window.dispatchEvent(new MouseEvent('mousemove',{clientX:e.touches[0].clientX,clientY:e.touches[0].clientY}))},{passive:true})}}
+{const sv=$('.bxs'),S=sv&&sv.closest('.bxh');if(S){let on=false;const mv=e=>{const c=e.touches[0];sv.dispatchEvent(new MouseEvent('mousemove',{clientX:c.clientX,clientY:c.clientY}))};
+  /* zone de prise plus haute que le pont, pour attraper le carré au doigt */
+  S.addEventListener('touchstart',e=>{const r=sv.getBoundingClientRect(),y=e.touches[0].clientY;on=y>r.top-50&&y<r.bottom+40;if(on)mv(e)},{passive:true});S.addEventListener('touchmove',e=>{if(on)mv(e)},{passive:true});S.addEventListener('touchend',()=>on=false,{passive:true})}}
 if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),400);
 })();

@@ -124,11 +124,18 @@ if(menu&&mb){const mIn=gsap.timeline({paused:true}).set(menu,{visibility:'visibl
   .to(menu,{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',duration:.8,ease:E})
   .from('#mnav .t',{yPercent:110,duration:.8,ease:'circ.out',stagger:.06},.4)
   .from('#mnav small',{opacity:0,duration:.6,stagger:.06},.5).to('#menu .fade',{opacity:1,duration:.8},.55);
-  const openM=()=>{menu.classList.add('on');mb.setAttribute('aria-expanded','true');lenis&&lenis.stop();mIn.restart();setTimeout(()=>$('#mclose').focus(),400)};
-  /* fermeture : l'ouverture jouée à l'envers */
-  mIn.eventCallback('onReverseComplete',()=>{menu.classList.remove('on');gsap.set(menu,{pointerEvents:'none'});menu.style.visibility='';lenis&&lenis.start()});
-  const closeM=()=>{mb.setAttribute('aria-expanded','false');mIn.reverse()};
-  mb.addEventListener('click',openM);$('#mclose').addEventListener('click',closeM);addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))closeM()})}
+  /* « Fermer » exactement à la place de « Menu », même si l'en-tête est réduit */
+  const mc=$('#mclose'),place=()=>{const r=mb.getBoundingClientRect();if(r.height)mc.style.top=(r.top+(r.height-mc.offsetHeight)/2)+'px'};
+  let mOut=null;
+  const openM=()=>{if(mOut){mOut.kill();mOut=null}place();menu.classList.add('on');mb.setAttribute('aria-expanded','true');lenis&&lenis.stop();mIn.restart();setTimeout(()=>$('#mclose').focus(),400)};
+  /* fermeture : les titres continuent de monter, dans le même sens qu'à l'ouverture, puis le noir remonte */
+  const closeM=()=>{if(mOut)return;mb.setAttribute('aria-expanded','false');mIn.pause();
+    const m=getComputedStyle(menu).clipPath.match(/100% ([\d.]+)%/g),c={v:m?Math.max(...m.map(x=>parseFloat(x.slice(5)))):100};
+    mOut=gsap.timeline({onComplete:()=>{mOut=null;mIn.pause(0);menu.classList.remove('on');gsap.set(menu,{pointerEvents:'none'});menu.style.visibility='';lenis&&lenis.start()}})
+      .to('#mnav .t',{yPercent:-110,duration:.55,ease:'power2.in',stagger:.05},0)
+      .to('#mnav small',{opacity:0,duration:.4,stagger:.05},0).to('#menu .fade',{opacity:0,duration:.4},.1)
+      .to(c,{v:0,duration:.8,ease:E,onUpdate:()=>{menu.style.clipPath=`polygon(0% 0%,100% 0%,100% ${c.v}%,0% ${c.v}%)`}},.4)};
+  mb.addEventListener('click',openM);$('#mclose').addEventListener('click',closeM);addEventListener('resize',()=>{if(menu.classList.contains('on'))place()});addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))closeM()})}
 
 /* En-tête de page : cercles de mots autour du titre */
 function spiral(d){const S=$('.xph',root);if(!S)return;const cv=$('.xpc',S),g=cv.getContext('2d'),ti=$('.xpn',S);

@@ -561,10 +561,10 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
   #menu nav a.cur .t{display:flex;align-items:center}#menu nav a.cur .t::after{width:7px;height:7px;border-radius:0;background:var(--gold);margin-left:8px;vertical-align:0;flex:none}
   #menu nav a[href*='my-agency']{display:none!important}
   #menu .side{column-gap:clamp(28px,10vw,56px)!important}#menu .side a{white-space:nowrap}
-  /* Offres associées à gauche (My agency sous Marque blanche), Mon espace à droite, Langue dessous */
-  #menu .side{position:relative;padding-top:22px;align-items:start}#menu .side::before{content:'';position:absolute;top:0;left:0;width:calc(100vw - 2 * var(--gut));height:1px;background:#2c2c2c}
-  #menu .side .mofc{display:block}#menu .side .mofr{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-  #menu .side .mofr .btn.bco{display:inline-flex;padding:12px 14px;min-height:0;color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;background:none!important;border:1px solid #fff!important}
+  #menu .side .mofc{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;row-gap:0;margin-bottom:10px;position:relative;padding-top:22px}
+  #menu .side .mofc>b{grid-column:1/-1}#menu .side .mofc::before{content:'';position:absolute;top:0;left:0;width:calc(100vw - 2 * var(--gut));height:1px;background:#2c2c2c}
+  #menu .side .mofr{display:contents}
+  #menu .side .mofr .btn.bco{display:inline-flex;justify-self:start;margin-left:-14px;padding:12px 14px;min-height:0;color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;background:none!important;border:1px solid #fff!important}
   #menu .side .mofr .btn.bco .mag{font-style:normal;color:#fff;margin-left:8px;display:inline-block;font-size:17px;line-height:1;transform:rotate(-45deg)}
   .steps h3{font-size:23px;margin-top:56px}.steps p{font-size:15px;line-height:1.5}
   .steps{column-gap:14px}.steps>.rv{padding-right:0}.steps>.rv::before{right:0}.steps>.rv>.n{right:0}

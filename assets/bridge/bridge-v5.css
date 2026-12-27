@@ -99,3 +99,5 @@
 
 /* téléphone : phrases sous le pont, carré assez gros pour être suivi au doigt */
 @media(max-width:760px){.bq .bxh{touch-action:pan-y}.bq .bsqr{stroke:var(--gold);stroke-width:24}.bq .bxd.bqh{margin-top:44px}}
+/* téléphone : titre à la taille de celui de Visual Intelligence */
+@media(max-width:760px){.bq .bxn{font-size:clamp(44px,5vw,88px);letter-spacing:-.04em;line-height:1;padding:.06em .1em .1em}}

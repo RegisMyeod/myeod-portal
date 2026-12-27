@@ -1,7 +1,7 @@
 /* BRiDGE — compléments à site-v2.css (26/12/2026) : schémas au trait, photos de Régis, boutons et liens du site */
 .bq .bxn{font-size:var(--h2);letter-spacing:-.015em;line-height:1.05;padding:.02em .1em}
 .bqi{font-style:normal;position:relative;display:inline-block}
-.bqi::before{content:"";position:absolute;background:var(--gold);width:.126em;height:.126em;left:calc(50% + .0085em);margin-left:-.063em;top:.08em}
+.bqi::before{content:"";position:absolute;background:#fff;width:.126em;height:.126em;left:calc(50% + .0085em);margin-left:-.063em;top:.08em}
 .bq .bxs{max-width:1100px;max-height:32svh;margin-top:clamp(20px,4vh,48px)}
 .bq .bxd.bqh{margin:clamp(28px,5vh,56px) 0 0;text-align:center;font-size:inherit;flex:none}
 .bqh h1{font-size:clamp(24px,2.5vw,38px);font-weight:500;line-height:1.2;letter-spacing:-.01em}
@@ -101,3 +101,6 @@
 @media(max-width:760px){.bq .bxh{touch-action:pan-y}.bq .bsqr{stroke:var(--gold);stroke-width:24}.bq .bxd.bqh{margin-top:44px}}
 /* téléphone : titre à la taille de celui de Visual Intelligence */
 @media(max-width:760px){.bq .bxn{font-size:clamp(44px,5vw,88px);letter-spacing:-.04em;line-height:1;padding:.06em .1em .1em}}
+/* pas de trait orange sous le pont */
+.bq .bxs .odk{display:none}
+@media(max-width:760px){.bqi::before{top:.055em}}

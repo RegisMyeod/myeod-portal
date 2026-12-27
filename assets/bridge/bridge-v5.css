@@ -71,11 +71,11 @@
 
 .bqp dd a{border-bottom:0}
 #enjeu .cst{margin:20px 0 0;font-size:15px;color:#8a8a8a}
-/* experts : volet de trois photos verticales, celle que l'on vise prend toute la place */
+/* experts : volet de trois photos verticales, celle que l'on vise s'élargit, les deux autres restent visibles */
 .bqx .vol{container-type:inline-size;display:flex;gap:8px;background:none;transition:gap .9s var(--ease);touch-action:pan-y}
 .vol button{position:relative;flex:1 1 0;min-width:0;height:auto;align-self:stretch;overflow:hidden;padding:0;border:0;background:#1a1a1a;cursor:pointer;transition:flex-grow .9s var(--ease)}
 .bqx .bqi-f.vol img{inset:0 auto 0 50%;width:100cqw;max-width:none;height:100%;object-fit:cover;object-position:50% 50%;transform:translateX(calc(100cqw*var(--f)*-1));transition:transform .9s var(--ease)}
-.vol.ouv{gap:0}.vol.ouv button{flex-grow:.0001}.vol.ouv button.on{flex-grow:1}.bqx .bqi-f.vol button.on img{transform:translateX(calc(100cqw*-.5))}
+.vol.ouv button{flex-grow:.18}.vol.ouv button.on{flex-grow:1}.bqx .bqi-f.vol button.on img{transform:translateX(calc(100cqw*-.5))}
 .vol button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.bqx .vol,.vol button,.bqx .bqi-f.vol img{transition:none}}
 /* en-tête : une ligne, les mots s'allument de gauche à droite avec le carré */

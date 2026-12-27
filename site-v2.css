@@ -492,7 +492,7 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
 .mbs li{list-style:none;border-top:1px solid var(--ink);padding-top:clamp(16px,1.6vw,24px)}
 .mbs i{display:block;font-style:normal;font-size:clamp(28px,2.6vw,42px);font-weight:600;letter-spacing:-.02em;line-height:1;margin-bottom:clamp(14px,1.4vw,22px)}.mbs b{display:block;font-size:clamp(20px,1.6vw,24px);font-weight:600;margin-bottom:8px}.mbs p{margin:0;color:var(--g6);font-size:15px;line-height:1.45}
 .mbm .cols3 h3{font-size:clamp(24px,2vw,30px)}.mbm .cols3 .lbl{display:block;color:var(--gold);margin-bottom:14px}
-@media(max-width:1000px){.mbs{grid-template-columns:1fr 1fr;row-gap:32px}}@media(max-width:600px){.mbs{grid-template-columns:1fr}.mbh .mbc{padding:22px 18px}#v-marque .stats b .mbd{display:inline;max-width:none;margin:0 .06em;font-size:.5em;color:inherit}#v-marque .stats b.tb{white-space:normal;height:auto;min-height:calc(38px * .82);padding-right:8px}}
+@media(max-width:1000px){.mbs{grid-template-columns:1fr 1fr;row-gap:32px}}#v-marque .stats b .mbd{display:inline;max-width:none;margin:0 .06em;font-size:.5em;color:inherit}@media(max-width:600px){.mbs{grid-template-columns:1fr}.mbh .mbc{padding:22px 18px}#v-marque .stats b.tb{white-space:normal;height:auto;min-height:calc(38px * .82);padding-right:8px}}
 /* Contact, espaces, informations légales */
 [data-view]>section.ctx{position:relative;background:var(--g1)!important;color:var(--ink);padding:0}
 .ctx .cxhd2{padding:calc(var(--hdh,92px) + clamp(90px,11vw,170px)) var(--gut) 0}

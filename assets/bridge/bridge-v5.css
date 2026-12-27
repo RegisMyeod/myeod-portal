@@ -96,3 +96,6 @@
 #applications.vgr{background:#f0f0f0}#applications.vgr .bqn{color:#949494;line-height:1.55}
 @media(min-width:761px){.cas{row-gap:0}.cas article{display:grid;grid-row:span 5;grid-template-rows:subgrid}.cas .tx{display:contents}.cas .dif{margin-top:0;align-self:start}}
 @media(max-width:760px){.cas{grid-template-columns:minmax(0,1fr)}}
+
+/* téléphone : phrases sous le pont, carré assez gros pour être suivi au doigt */
+@media(max-width:760px){.bq .bxh{touch-action:pan-y}.bq .bsqr{stroke:var(--gold);stroke-width:24}.bq .bxd.bqh{margin-top:44px}}

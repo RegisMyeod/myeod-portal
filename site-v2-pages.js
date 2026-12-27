@@ -76,11 +76,13 @@ $$('.life').forEach(lifeSlider);
 /* ================= Pages À propos, Marque blanche, Informations légales (maquette du 18/12) ================= */
 const goY=y=>{window.lenis?window.lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:RM?'auto':'smooth'})};
 /* frise épinglée : rideau noir, puis cinq étapes au défilement */
-{const W=$('.aphw'),S=W&&$('.aphy',W);if(S){const ims=$$('.ayi',S),ts=$$('.ayt',S),cols=$$('.ayc>span',S),POS=[[0,1,1,1,1],[0,1,1,1,1],[0,1,2,3,3],[0,1,1,2,3]],v=$('.aphv',S),kb=$('.ayk b',S),up=$('.ayup',S),dn=$('.aydn',S),N=ts.length,C0=.12;let k=-1;
+{const W=$('.aphw'),S=W&&$('.aphy',W);if(S){const ims=$$('.ayi',S),ts=$$('.ayt',S),cols=$$('.ayc>span',S),POS=[[0,1,1,1,1],[0,1,1,1,1],[0,1,2,3,3],[0,1,1,2,3]],v=$('.aphv',S),vq=v.cloneNode(true),kb=$('.ayk b',S),up=$('.ayup',S),dn=$('.aydn',S),N=ts.length,C0=.12;let k=-1;
+  /* carré orange : calque à part, au-dessus du titre découpé, pour rester orange plein */
+  vq.classList.add('aphvq');v.after(vq);
   const geo=()=>{const r=W.getBoundingClientRect(),top=r.top+scrollY,len=W.offsetHeight-innerHeight;return[top,len]};
   const setK=j=>{if(j===k)return;const o=k;k=j;ims.forEach((im,i)=>{im.classList.toggle('was',i===o&&o>=0);im.classList.toggle('on',i===j)});if(o>=0)setTimeout(()=>ims[o]&&ims[o].classList.remove('was'),1100);ims[j].style.zIndex=2;ims.forEach((im,i)=>{if(i!==j)im.style.zIndex=i===o?1:0});
     ts.forEach((t,i)=>t.classList.toggle('on',i===j));cols.forEach((c,ci)=>c.style.transform=`translateY(${-POS[ci][j]}em)`);kb.textContent='.'+String(j+1).padStart(2,'0');up.disabled=j===0;dn.disabled=j===N-1};
-  const upd=()=>{const[top,len]=geo(),p=Math.min(1,Math.max(0,(scrollY-top)/Math.max(1,len)));v.style.transform=`translateY(${-Math.min(1,p/C0)*100}%)`;setK(Math.min(N-1,Math.max(0,Math.floor((p-C0)/((1-C0)/N)))))};
+  const upd=()=>{const[top,len]=geo(),p=Math.min(1,Math.max(0,(scrollY-top)/Math.max(1,len)));vq.style.transform=v.style.transform=`translateY(${-Math.min(1,p/C0)*100}%)`;setK(Math.min(N-1,Math.max(0,Math.floor((p-C0)/((1-C0)/N)))))};
   const yOf=j=>{const[top,len]=geo();return top+len*(C0+(1-C0)/N*(j+.5))};
   up.addEventListener('click',()=>goY(yOf(Math.max(0,k-1))));dn.addEventListener('click',()=>goY(yOf(Math.min(N-1,k+1))));
   $('.ayx',S).addEventListener('click',()=>{const[top,len]=geo();goY(top+len+innerHeight)});

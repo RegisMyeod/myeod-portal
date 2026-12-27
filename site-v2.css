@@ -432,6 +432,7 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
 .aphy .aphv{position:absolute;inset:0;z-index:6;background:#000;clip-path:inset(0 0 clamp(56px,9vh,96px) 0);mix-blend-mode:multiply;display:flex;align-items:center;justify-content:center;will-change:transform}
 .aphy .apht{margin:0;text-align:center;color:#fff;font-size:clamp(72px,10.5vw,180px);font-weight:500;line-height:1.04;letter-spacing:-.055em}
 .aphsq{display:inline-block;width:.1em;height:.1em;margin-left:.08em;background:var(--gold);vertical-align:baseline;animation:aphsq 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+.aphy .aphvq{background:none;mix-blend-mode:normal;pointer-events:none}.aphy .aphvq .apht{color:transparent}.aphv:has(+.aphvq) .aphsq{visibility:hidden}
 @keyframes aphsq{from{transform:scale(.82)}to{transform:scale(1.18)}}
 .aphy .ayd{position:absolute;z-index:4;left:var(--gut);right:var(--gut);top:50%;transform:translateY(-50%);display:flex;justify-content:space-between}
 .aphy .ayc{display:block;height:1em;overflow:hidden;font-size:clamp(42px,4.3vw,70px);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -560,10 +561,10 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
   #menu nav a.cur .t{display:flex;align-items:center}#menu nav a.cur .t::after{width:7px;height:7px;border-radius:0;background:var(--gold);margin-left:8px;vertical-align:0;flex:none}
   #menu nav a[href*='my-agency']{display:none!important}
   #menu .side{column-gap:clamp(28px,10vw,56px)!important}#menu .side a{white-space:nowrap}
-  #menu .side .mofc{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;row-gap:0;margin-bottom:10px;position:relative;padding-top:22px}
-  #menu .side .mofc>b{grid-column:1/-1}#menu .side .mofc::before{content:'';position:absolute;top:0;left:0;width:calc(100vw - 2 * var(--gut));height:1px;background:#2c2c2c}
-  #menu .side .mofr{display:contents}
-  #menu .side .mofr .btn.bco{display:inline-flex;justify-self:start;margin-left:-14px;padding:12px 14px;min-height:0;color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;background:none!important;border:1px solid #fff!important}
+  /* Offres associées à gauche (My agency sous Marque blanche), Mon espace à droite, Langue dessous */
+  #menu .side{position:relative;padding-top:22px;align-items:start}#menu .side::before{content:'';position:absolute;top:0;left:0;width:calc(100vw - 2 * var(--gut));height:1px;background:#2c2c2c}
+  #menu .side .mofc{display:block}#menu .side .mofr{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  #menu .side .mofr .btn.bco{display:inline-flex;padding:12px 14px;min-height:0;color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;background:none!important;border:1px solid #fff!important}
   #menu .side .mofr .btn.bco .mag{font-style:normal;color:#fff;margin-left:8px;display:inline-block;font-size:17px;line-height:1;transform:rotate(-45deg)}
   .steps h3{font-size:23px;margin-top:56px}.steps p{font-size:15px;line-height:1.5}
   .steps{column-gap:14px}.steps>.rv{padding-right:0}.steps>.rv::before{right:0}.steps>.rv>.n{right:0}

@@ -104,3 +104,5 @@
 /* aucun trait sous le pont */
 .bq .bxs .odk,.bq .bxs .dck{display:none}
 @media(max-width:760px){.bqi::before{top:.055em}}
+/* constat : pas de traits gris sous les carrés */
+.bqs-p .tk{display:none}

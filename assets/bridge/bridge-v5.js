@@ -3,9 +3,9 @@
 const R=$('#v-bridge');if(!R)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,hd=$('#hd'),mq=matchMedia('(max-width:760px)');
 /* cadrage des schémas : libellés verticaux sur téléphone */
 const hx=$('.bxs',R),sp=$('.bqs-p',R),sc=$('.bqs-c',R);
-const fit=()=>{const m=mq.matches;hx.setAttribute('viewBox','30 160 1540 270');sp.setAttribute('viewBox',m?'60 40 1480 860':'0 40 1600 370');sc.setAttribute('viewBox',m?'60 -330 1480 1330':'0 0 1600 490');
- /* téléphone : plaques trois fois plus grandes, les traits partent toujours de leur bord */
- $$('.fl',sc).forEach((p,i)=>{const d=p.dataset.d||(p.dataset.d=p.getAttribute('d'));p.setAttribute('d',m?d.replace(/^M([\d.]+) ([\d.]+)C[\d.]+ /,(_,x,y)=>{const X=800+(x-800)*3;return `M${X} ${-60+(y-106)*3}C${X} `}):d)})};fit();mq.addEventListener('change',()=>setTimeout(fit,0));
+const fit=()=>{const m=mq.matches;hx.setAttribute('viewBox','30 160 1540 270');sp.setAttribute('viewBox',m?'60 40 1480 860':'0 40 1600 370');sc.setAttribute('viewBox',m?'60 -140 1480 1140':'0 0 1600 490');
+ /* téléphone : plaques agrandies 1,8 fois, les traits partent toujours de leur bord */
+ $$('.fl',sc).forEach((p,i)=>{const d=p.dataset.d||(p.dataset.d=p.getAttribute('d'));p.setAttribute('d',m?d.replace(/^M([\d.]+) ([\d.]+)C[\d.]+ /,(_,x,y)=>{const X=800+(x-800)*1.8;return `M${X} ${40+(y-106)*1.8}C${X} `}):d)})};fit();mq.addEventListener('change',()=>setTimeout(fit,0));
 /* liens internes */
 const go=y=>{if(window.lenis&&window.lenis.scrollTo)window.lenis.scrollTo(y,{duration:1.1});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})};
 R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();e.stopPropagation();
@@ -36,8 +36,8 @@ if($('.vol',R)){const V=$('.vol',R),B=$$('button',V);let k=-1;const set=n=>{if(n
  {const w=y=>.42+.2*(1-(y+.95)/1.9),c=[[-1,-1],[1,-1],[1,1],[-1,1]],seg=(a,b,n)=>{const L=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),m=Math.round(L/n);for(let i=0;i<m;i++)P[2].push([a[0]+(b[0]-a[0])*i/m,a[1]+(b[1]-a[1])*i/m,a[2]+(b[2]-a[2])*i/m,0])},at=(k,y)=>[c[k%4][0]*w(y),y,c[k%4][1]*w(y)],Y=[-.95,0,.95];
   for(let k=0;k<4;k++){seg(at(k,Y[0]),at(k,Y[2]),.055);for(let l=0;l<3;l++){seg(at(k,Y[l]),at(k+1,Y[l]),.075);P[2].push([...at(k,Y[l]),1]);if(l<Y.length-1)(l+k)%2?seg(at(k,Y[l]),at(k+1,Y[l+1]),.08):seg(at(k+1,Y[l]),at(k,Y[l+1]),.08)}}}
  P[3]=P[0];D.push([800,106,80,.4]);const K=$('.plq'),E=[...$$('.pts',T),K].map(g=>[$('.p0',g),$('.p1',g),$('.p2',g)]);let t=0,vis=false,vk=false,last=0;
- const draw=()=>{D.forEach(([cx,cy,S,rx],k)=>{if(k===3&&mq.matches){cy=-60;S*=3}if(t&&!(k===3?vk:vis&&!T.classList.contains('pause')))return;const o=['','',''],ry=k===1?.45+Math.sin(t*.5)*.3:t*.42+.6,cr=Math.cos(ry),sr=Math.sin(ry),ca=Math.cos(rx),sa=Math.sin(rx),lay=Math.floor(t*.9)%4,sx=((t*.45)%2.3)-1.15;
-   for(const q of P[k]){const X=q[0]*cr+q[2]*sr;let Z=-q[0]*sr+q[2]*cr;Z=-q[1]*sa+Z*ca;const f=3.4/(3.4-Z*.8),hot=k%3===0?q[3]===lay:k===1?Math.abs(q[0]-sx)<.032:q[3]===1,z=(hot?(k===2?3.6:1.7):1.3)*(k===3?(mq.matches?5:1.45):mq.matches?1.35:1);
+ const draw=()=>{D.forEach(([cx,cy,S,rx],k)=>{if(k===3&&mq.matches){cy=40;S*=1.8}if(t&&!(k===3?vk:vis&&!T.classList.contains('pause')))return;const o=['','',''],ry=k===1?.45+Math.sin(t*.5)*.3:t*.42+.6,cr=Math.cos(ry),sr=Math.sin(ry),ca=Math.cos(rx),sa=Math.sin(rx),lay=Math.floor(t*.9)%4,sx=((t*.45)%2.3)-1.15;
+   for(const q of P[k]){const X=q[0]*cr+q[2]*sr;let Z=-q[0]*sr+q[2]*cr;Z=-q[1]*sa+Z*ca;const f=3.4/(3.4-Z*.8),hot=k%3===0?q[3]===lay:k===1?Math.abs(q[0]-sx)<.032:q[3]===1,z=(hot?(k===2?3.6:1.7):1.3)*(k===3?(mq.matches?4:1.45):mq.matches?1.35:1);
     o[hot?2:Z>0?1:0]+=`M${(cx+X*S*f-z/2).toFixed(1)} ${(cy-q[1]*ca*S*f+Z*0-(-q[0]*sr+q[2]*cr)*sa*-S*f-z/2).toFixed(1)}h${z}v${z}h-${z}z`}
    o.forEach((d,i)=>E[k][i].setAttribute('d',d))})};
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(T);new IntersectionObserver(e=>vk=e[0].isIntersecting).observe($('.bqs-c'));draw();

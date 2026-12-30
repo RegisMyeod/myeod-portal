@@ -585,7 +585,7 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
   .pnav:not(.bpc-nav){padding-left:0;gap:0}.pnav:not(.bpc-nav) button{width:28px}.pnav .plk{white-space:nowrap}
   #v-experts .spec{display:none}
   .spm{display:block;position:relative;z-index:3;background:#fff;padding:0 0 clamp(64px,17vw,96px);margin-top:-30px;overflow:hidden}
-  .spm-h{padding:0 var(--gut);margin:0 0 50px;font-size:clamp(26px,7vw,32px);font-weight:600;line-height:1.08;letter-spacing:-.02em}
+  .spm-h{text-wrap:balance;padding:0 var(--gut);margin:0 0 50px;font-size:clamp(26px,7vw,32px);font-weight:600;line-height:1.08;letter-spacing:-.02em}
   .spm-v{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
   .spm-tr{display:flex;gap:14vw;will-change:transform;transition:transform .8s cubic-bezier(.62,.05,.01,.99)}
   .spm-tr figure{flex:none;width:58vw;aspect-ratio:4/5;margin:0;overflow:hidden;background:#e2e2e0}

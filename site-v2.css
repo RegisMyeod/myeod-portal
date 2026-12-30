@@ -367,7 +367,7 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
 
 /* ===================== EX+ ===================== */
 .xh.xpx{display:block;min-height:560px;padding:0}.xpx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.xpx-t{position:absolute;left:50%;top:calc(var(--hdh,92px) + (100% - var(--hdh,92px))/2);margin:0;transform:translate(-50%,-50%);font-size:clamp(40px,4.4vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1;opacity:0;pointer-events:none;z-index:2;color:#fff}
+.xpx-t{position:absolute;left:50%;top:calc(var(--hdh,92px) + (100% - var(--hdh,92px))/2 + .107em);margin:0;transform:translate(-50%,-50%);font-size:clamp(40px,4.4vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1;opacity:0;pointer-events:none;z-index:2;color:#fff}
 .xi.xi2{grid-template-columns:1.2fr 1fr;align-items:start}.xi.xi2>*{grid-column:auto}.xi.xi2>.tx{display:block;margin:0;padding-top:calc(clamp(17px,1.4vw,20px)*1.2 + clamp(22px,2.4vw,34px))}
 .tx.xi2t{display:block;margin:clamp(24px,2.6vw,40px) 0 0}.tx.xi2t p{margin:0;max-width:none;color:var(--ink);font-size:20px;line-height:1.45}
 .tx.xp2{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gut);margin-top:clamp(24px,2.6vw,40px)}.tx.xp2 p{margin:0;max-width:none;color:var(--g6)}

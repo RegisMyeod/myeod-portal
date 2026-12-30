@@ -206,7 +206,7 @@ window.MYEOD_PAGE=({gsap,ScrollTrigger,E,d,root,VIEW,mouse})=>{
       const qp0=gsap.quickTo(bs,'p',{duration:.55,ease:'power3.out',onUpdate:bdraw});
       /* téléphone : le carré traverse le pont une fois tout seul, puis il suit le doigt */
       let auto=null;const qp=v=>{if(auto){auto.kill();auto=null;qp0(v,bs.p)}else qp0(v)};
-      if(matchMedia('(hover:none)').matches)new MutationObserver((_,o)=>{if(!sv.classList.contains('run'))return;o.disconnect();auto=gsap.to(bs,{p:1,duration:2.8,delay:.5,ease:'power1.inOut',onUpdate:bdraw})}).observe(sv,{attributes:true,attributeFilter:['class']});
+      if(matchMedia('(hover:none)').matches)new MutationObserver((_,o)=>{if(!sv.classList.contains('run'))return;o.disconnect();auto=gsap.to(bs,{p:1,duration:1.4,delay:.1,ease:'power1.inOut',onUpdate:bdraw})}).observe(sv,{attributes:true,attributeFilter:['class']});
       sv.addEventListener('mousemove',e=>{if(!sv.classList.contains('run'))return;const m=sv.getScreenCTM();if(!m)return;const x=(e.clientX-m.e)/m.a;qp(Math.max(0,Math.min(1,(x-PX[0])/(PX[6]-PX[0]))))});
       sv.addEventListener('mouseleave',()=>{if(sv.classList.contains('run'))qp(Math.round(bs.p*6)/6)})}
     if($('.bsx',root))gsap.from($('.bsx',root).children,{opacity:0,y:30,duration:.9,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:$('.bsx',root),start:'top 85%'}});

@@ -147,7 +147,7 @@ function spiral(d){const S=$('.xph',root);if(!S)return;const cv=$('.xpc',S),g=cv
   const st={a:0,arr:0,W:0,H:0,dpr:1,t:performance.now(),cx:0,cy:0,mpx:null,mpy:0};
   const size=()=>{st.dpr=Math.min(2,devicePixelRatio||1);st.W=S.clientWidth;st.H=S.clientHeight;cv.width=Math.round(st.W*st.dpr);cv.height=Math.round(st.H*st.dpr);RC.key=''};
   const RC={key:''};
-  const build=()=>{for(const c of new Set(TXT))WR(c);const r0=S.getBoundingClientRect(),tr=ti.getBoundingClientRect(),W=st.W,H=st.H,ox=tr.left-r0.left+tr.width/2,oy=tr.top-r0.top+tr.height/2,R0=Math.max(tr.width,tr.height)*.5+40,Rm=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))+80,RE=Math.max(oy,H-oy),F0=Math.max(14,Math.min(24,Math.round(R0*.078))),G=F0*2.2;
+  const build=()=>{for(const c of new Set(TXT))WR(c);const r0=S.getBoundingClientRect(),tr=ti.getBoundingClientRect(),W=st.W,H=st.H,ox=tr.left-r0.left+tr.width/2,oy=tr.top-r0.top+tr.height/2,R0=Math.max(tr.width,tr.height)*.5*Math.max(44,Math.min(88,W*.05))/parseFloat(getComputedStyle(ti).fontSize)+40/* cercles inchangés quand le titre rétrécit */,Rm=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))+80,RE=Math.max(oy,H-oy),F0=Math.max(14,Math.min(24,Math.round(R0*.078))),G=F0*2.2;
     Object.assign(RC,{key:'ok',ox,oy,F0,RE,R0,Rm,rings:[]});let kk=0;
     /* version validée du 17/12 : plus de nuage de points derrière les mots ; un cercle sur deux en petits points, tracés de points entre les termes */
     for(let j=-1;j<80;j++){const r=R0+F0*.8+j*G;if(r>Rm)break;const al=j<0?.16:(.3+.7*Math.min(1,r/(Rm*.55)))*(1-.85*Math.max(0,Math.min(1,(r-RE+260)/220)));const A=[],C=[],K=[];let th=0;const dot=a=>{A.push(a);C.push('·');K.push(-1)};

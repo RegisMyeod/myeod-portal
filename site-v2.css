@@ -131,7 +131,7 @@ a:hover .roll .c,button:hover .roll .c{transform:translateY(-1.5em)}
 #vcas .bproj>li>button{grid-template-columns:clamp(52px,4.6vw,72px) 1fr auto}
 #vcas .bproj>li>button .n{min-width:clamp(52px,4.6vw,72px)}#vcas .bproj>li>button .n::before{content:'.0' counter(vc);font-size:clamp(18px,1.6vw,24px);font-weight:600;line-height:1;font-variant-numeric:lining-nums}
 #vcas .bproj .a ul{margin-left:calc(clamp(52px,4.6vw,72px) + 20px)}
-#vcas .plist>li,#vcas .plist>li .t,#vcas .plist>li>button{transition:color .06s .2s,padding .6s var(--ease)}
+#vcas .plist>li{transition:color .06s .2s}#vcas .plist>li>button{transition:padding .6s var(--ease)}/* couleur portée par la ligne seule : sinon les délais s'ajoutaient et le titre disparaissait un instant */
 #vcas .plist>li:hover,#vcas .plist>li.o,#vcas .plist>li.vcl{color:#fff}
 #vcas .plist>li:hover>button,#vcas .plist>li.o>button{padding-inline:20px}
 #vcas .plist .a{transition:grid-template-rows .75s cubic-bezier(.65,0,.25,1)}#vcas .plist .a>div{padding:0 20px}
@@ -655,3 +655,12 @@ footer .flogo{width:clamp(220px,21vw,320px);height:auto;fill:#fff;display:block}
   #v-marque .btns[style*='justify-content:center']{margin-top:0!important}
 }
 @media(max-width:430px){footer .fg{column-gap:14px;grid-template-columns:minmax(0,1fr) auto}footer li a{white-space:nowrap}}
+
+/* titres d'en-tête EXperts, BRiDGE, Visual Intelligence et EX+ : même taille (ordinateur : taille des titres ; téléphone : 44 px) */
+.xpn,.xpx .xpx-t{font-size:var(--h2);letter-spacing:-.015em}
+@media(max-width:760px){.xpn,.xpx .xpx-t,.xh .core b,.xh .core h1{font-size:44px;letter-spacing:-.04em}}
+/* cas d'usage (téléphone) : le titre ne bouge plus à l'ouverture, c'est le fond noir qui va jusqu'aux bords */
+@media(max-width:760px){#vcas .plist>li{overflow:visible}#vcas .plist>li.o::before{transform-origin:top}#vcas .plist>li::before{inset:0 calc(-1*var(--gut))}#vcas .plist>li:hover>button,#vcas .plist>li.o>button{padding-inline:0}#vcas .plist .a>div{padding:0}}
+/* cas d'usage : numéros .01 à .04 visibles, comme dans la maquette */
+#vcas .bproj>li>button{-webkit-tap-highlight-color:transparent}#vcas .bproj>li>button .n{visibility:visible;background:none;width:auto;height:auto;line-height:1}
+@media(max-width:760px){#vcas .bproj>li>button .n{min-width:0}#vcas .bproj>li>button .n::before{font-size:15px}}

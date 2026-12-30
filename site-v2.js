@@ -181,7 +181,9 @@ function setup(d){
   gsap.matchMedia().add('all',()=>{const H=$('.hero,.xh',root);if(H&&VIEW!=='bridge'&&VIEW!=='apropos')ScrollTrigger.create({trigger:H,start:'top top',end:'bottom top',pin:true,pinSpacing:false})});
   $$('.steps',root).forEach(g=>{g.classList.add('lmask');ScrollTrigger.create({trigger:g,start:'top 85%',once:true,onEnter:()=>g.classList.add('lin')})});
   $$('.steps',root).forEach(s=>gsap.fromTo($$('.n',s),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1.1,ease:E,stagger:.14,delay:.15,scrollTrigger:{trigger:s,start:'top 82%'}}));
-  $$('.cols3',root).forEach(c=>gsap.timeline({scrollTrigger:{trigger:c,start:'top 82%'}})
+  /* outils de Visual Intelligence : les cartes arrivent vite et d'un bloc, texte compris */
+  $$('.vtools',root).forEach(c=>gsap.from($$('article',c),{opacity:0,y:24,duration:.5,ease:'power2.out',stagger:.04,scrollTrigger:{trigger:c,start:'top 95%'}}));
+  $$('.cols3:not(.vtools)',root).forEach(c=>gsap.timeline({scrollTrigger:{trigger:c,start:'top 82%'}})
     .from($$('article',c),{opacity:0,y:40,duration:.9,ease:'power3.out',stagger:.15})
     .from($$('h3',c),{opacity:0,y:12,duration:.6,ease:'power2.out',stagger:.1},'-=.6')
     .from($$('article p',c),{opacity:0,y:10,duration:.6,ease:'power2.out',stagger:.1},'-=.45'));

@@ -76,17 +76,22 @@ $$('.life').forEach(lifeSlider);
 /* ================= Pages À propos, Marque blanche, Informations légales (maquette du 18/12) ================= */
 const goY=y=>{window.lenis?window.lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:RM?'auto':'smooth'})};
 /* frise épinglée : rideau noir, puis cinq étapes au défilement */
-{const W=$('.aphw'),S=W&&$('.aphy',W);if(S){const ims=$$('.ayi',S),ts=$$('.ayt',S),cols=$$('.ayc>span',S),POS=[[0,1,1,1,1],[0,1,1,1,1],[0,1,2,3,3],[0,1,1,2,3]],v=$('.aphv',S),vq=v.cloneNode(true),kb=$('.ayk b',S),up=$('.ayup',S),dn=$('.aydn',S),N=ts.length,C0=.12;let k=-1;
+{const W=$('.aphw'),S=W&&$('.aphy',W);if(S){const ims=$$('.ayi',S),ts=$$('.ayt',S),cols=$$('.ayc>span',S),POS=[[0,1,1,1,1],[0,1,1,1,1],[0,1,2,3,3],[0,1,1,2,3]],v=$('.aphv',S),kb=$('.ayk b',S),up=$('.ayup',S),dn=$('.aydn',S),N=ts.length,C0=.12;let k=-1;
+  const vq=v.cloneNode(true);
   /* carré orange : calque à part, au-dessus du titre découpé, pour rester orange plein */
   vq.classList.add('aphvq');v.after(vq);
+  /* arrivée : le panneau noir et son titre descendent un peu avant de se poser (valeur en % de la hauteur) */
+  const off=S._off={v:0};
+  /* années et texte masqués derrière le titre découpé, sinon on les voit à travers les lettres */
+  const hid=$$('.ayd,.ayts,.aynv',S);
   const geo=()=>{const r=W.getBoundingClientRect(),top=r.top+scrollY,len=W.offsetHeight-innerHeight;return[top,len]};
   const setK=j=>{if(j===k)return;const o=k;k=j;ims.forEach((im,i)=>{im.classList.toggle('was',i===o&&o>=0);im.classList.toggle('on',i===j)});if(o>=0)setTimeout(()=>ims[o]&&ims[o].classList.remove('was'),1100);ims[j].style.zIndex=2;ims.forEach((im,i)=>{if(i!==j)im.style.zIndex=i===o?1:0});
     ts.forEach((t,i)=>t.classList.toggle('on',i===j));cols.forEach((c,ci)=>c.style.transform=`translateY(${-POS[ci][j]}em)`);kb.textContent='.'+String(j+1).padStart(2,'0');up.disabled=j===0;dn.disabled=j===N-1};
-  const upd=()=>{const[top,len]=geo(),p=Math.min(1,Math.max(0,(scrollY-top)/Math.max(1,len)));vq.style.transform=v.style.transform=`translateY(${-Math.min(1,p/C0)*100}%)`;setK(Math.min(N-1,Math.max(0,Math.floor((p-C0)/((1-C0)/N)))))};
+  const upd=()=>{const[top,len]=geo(),p=Math.min(1,Math.max(0,(scrollY-top)/Math.max(1,len)));vq.style.transform=v.style.transform=`translateY(${-Math.min(1,p/C0)*100-off.v}%)`;const oc=String(Math.max(0,Math.min(1,(p/C0-.12)/.2)));hid.forEach(e=>e.style.opacity=oc);setK(Math.min(N-1,Math.max(0,Math.floor((p-C0)/((1-C0)/N)))))};
   const yOf=j=>{const[top,len]=geo();return top+len*(C0+(1-C0)/N*(j+.5))};
   up.addEventListener('click',()=>goY(yOf(Math.max(0,k-1))));dn.addEventListener('click',()=>goY(yOf(Math.min(N-1,k+1))));
   $('.ayx',S).addEventListener('click',()=>{const[top,len]=geo();goY(top+len+innerHeight)});
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setK(0);upd()}}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setK(0);upd();S._upd=upd}}
 /* « Un siècle d'expérience » : le chiffre roule au survol des mots */
 {const A=$('.avd');if(A){const box=$('.avn-n',A),ws=$$('.vdp-w span',A),SY=[' ','0','1','2','3','4','5','6','7','8','9','+'];let ds=[];
   const mk=n=>{while(ds.length<n){const d=document.createElement('span');d.className='avn-d';d.innerHTML='<span>'+SY.map(c=>`<i${c==='+'?' class="pl"':''}>${c}</i>`).join('')+'</span>';box.appendChild(d);ds.push(d)}};
@@ -134,6 +139,7 @@ window.MYEOD_PAGE=({gsap,ScrollTrigger,E,d,root,VIEW,mouse})=>{
   $$('.scrub',root).forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="sw">${w}</span>`).join(' ');gsap.fromTo($$('.sw',p),{opacity:.16},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:p,start:'top 80%',end:'bottom 45%',scrub:true}})});
   $$('.kh.kt',root).forEach(k=>gsap.timeline({scrollTrigger:{trigger:k,start:'top 85%'}}).from($('.kb',k),{scaleY:0,duration:.8,ease:E}).from($('.kp',k),{opacity:0,x:-14,duration:.9,ease:'power3.out'},'-=.45'));
 
+  if(VIEW==='apropos'&&scrollY<innerHeight/2){const S=$('.aphy',root);if(S&&S._off){gsap.fromTo(S._off,{v:17},{v:0,duration:1.6,ease:'power3.inOut',delay:d,onUpdate:S._upd});S._upd();gsap.fromTo($$('.apht',S),{opacity:0},{opacity:1,duration:1.5,ease:'power1.inOut',delay:d+.1})}}
   if(VIEW==='accueil'){
     const hero=$('.hero',root);
     gsap.fromTo('.hero .hph',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:E,delay:d-.45});

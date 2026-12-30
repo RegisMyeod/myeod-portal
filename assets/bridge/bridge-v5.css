@@ -108,3 +108,5 @@
 .bqs-p .tk{display:none}
 /* téléphone : titre du constat sur trois lignes */
 @media(max-width:760px){.bq h2.t3l{max-width:11em}.bq h2.t3l br{display:none}.bq h2.t3l br+.w{margin-left:.26em}}
+/* questions fréquentes (ordinateur) : titre aligné en haut sur la première question, surtitre au-dessus */
+@media(min-width:761px){.bq .faq>div:first-child{position:relative}.bq .faq>div:first-child .sur{position:absolute;left:0;bottom:100%;margin:0 0 clamp(14px,1.4vw,22px)}}

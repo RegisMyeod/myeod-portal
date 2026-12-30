@@ -106,3 +106,5 @@
 @media(max-width:760px){.bqi::before{top:.055em}}
 /* constat : pas de traits gris sous les carrés */
 .bqs-p .tk{display:none}
+/* téléphone : titre du constat sur trois lignes */
+@media(max-width:760px){.bq h2.t3l{max-width:11em}.bq h2.t3l br{display:none}.bq h2.t3l br+.w{margin-left:.26em}}
